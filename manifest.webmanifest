@@ -1,0 +1,27 @@
+{
+  "name": "한입큐브 — 이유식 냉동 재료·큐브 기록",
+  "short_name": "한입큐브",
+  "description": "이유식 냉동 큐브를 선입선출 D-day로 정리하고 꺼낸 개수·실제 섭취량·3일 알레르기 테스트를 기록하는 무료 육아 노트",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF4",
+  "theme_color": "#FFFBF4",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

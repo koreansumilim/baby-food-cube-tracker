@@ -1,0 +1,770 @@
+{
+  "total": 121,
+  "passed": 121,
+  "failed": 0,
+  "results": [
+    {
+      "id": "http_index",
+      "name": "로컬 HTTP 200 · index.html",
+      "ok": true,
+      "detail": "200 35015b"
+    },
+    {
+      "id": "http_styles.css",
+      "name": "로컬 HTTP 200 · styles.css",
+      "ok": true,
+      "detail": "200 39790b"
+    },
+    {
+      "id": "http_app.js",
+      "name": "로컬 HTTP 200 · app.js",
+      "ok": true,
+      "detail": "200 58281b"
+    },
+    {
+      "id": "http_config.js",
+      "name": "로컬 HTTP 200 · config.js",
+      "ok": true,
+      "detail": "200 2984b"
+    },
+    {
+      "id": "http_manifest.webmanifest",
+      "name": "로컬 HTTP 200 · manifest.webmanifest",
+      "ok": true,
+      "detail": "200 745b"
+    },
+    {
+      "id": "http_previews/og.png",
+      "name": "로컬 HTTP 200 · previews/og.png",
+      "ok": true,
+      "detail": "200 80101b"
+    },
+    {
+      "id": "http_icons/icon-192.png",
+      "name": "로컬 HTTP 200 · icons/icon-192.png",
+      "ok": true,
+      "detail": "200 10740b"
+    },
+    {
+      "id": "http_icons/icon-512.png",
+      "name": "로컬 HTTP 200 · icons/icon-512.png",
+      "ok": true,
+      "detail": "200 32484b"
+    },
+    {
+      "id": "http_icons/apple-touch-icon.png",
+      "name": "로컬 HTTP 200 · icons/apple-touch-icon.png",
+      "ok": true,
+      "detail": "200 8539b"
+    },
+    {
+      "id": "http_icons/favicon-32.png",
+      "name": "로컬 HTTP 200 · icons/favicon-32.png",
+      "ok": true,
+      "detail": "200 1552b"
+    },
+    {
+      "id": "http_robots.txt",
+      "name": "로컬 HTTP 200 · robots.txt",
+      "ok": true,
+      "detail": "200 100b"
+    },
+    {
+      "id": "http_sitemap.xml",
+      "name": "로컬 HTTP 200 · sitemap.xml",
+      "ok": true,
+      "detail": "200 297b"
+    },
+    {
+      "id": "manifest_pwa",
+      "name": "manifest: standalone · 이름 · 아이콘 192/512 · theme",
+      "ok": true,
+      "detail": "{\"name\": \"한입큐브 — 이유식 냉동 재료·큐브 기록\", \"short_name\": \"한입큐브\", \"description\": \"이유식 냉동 큐브를 선입선출 D-day로 정리하고 꺼낸 개수·실제 섭취량·3일 알레르기 테스트를 기록하는 무료 육아 노트\", \"lang\": \"ko\", \"dir\": \"ltr\", \"start_url\": \"./\", \"scope\": \""
+    },
+    {
+      "id": "sitemap_url",
+      "name": "sitemap.xml: 배포 URL 1개 · lastmod",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "robots",
+      "name": "robots.txt: Allow + Sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "title",
+      "name": "title: 한입큐브 · 이유식 냉동 재료·큐브 기록",
+      "ok": true,
+      "detail": "한입큐브 — 이유식 냉동 재료·큐브 기록 시스템 | 무료 육아 노트"
+    },
+    {
+      "id": "meta_desc",
+      "name": "description: 이유식 큐브·알레르기·CSV·localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meta_keywords",
+      "name": "keywords: 이유식 큐브·알레르기·소아과",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meta_canonical",
+      "name": "canonical = 배포 URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meta_verification",
+      "name": "google-site-verification 메타 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meta_og",
+      "name": "OG/Twitter: title·image(previews/og.png)·url",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meta_robots",
+      "name": "robots meta index,follow + lang=ko",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "manifest_link",
+      "name": "manifest 연결 + apple-touch-icon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "pwa_meta",
+      "name": "apple-mobile-web-app-capable + theme-color",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jsonld_webapp",
+      "name": "JSON-LD WebApplication: 무료·LifestyleApplication·한국어",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "faq_count",
+      "name": "FAQ 8문항",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "id": "faq_jsonld_match",
+      "name": "JSON-LD FAQ == 화면 FAQ 8문항(질문·답변 완전 일치)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "faq_closed_default",
+      "name": "FAQ 기본 접힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety_note",
+      "name": "상단 안전·면책 문구 상시 노출(정확 문구)",
+      "ok": true,
+      "detail": "🌡️\n보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성했습니다. 의학적 진단이나 처방이 아닙니다."
+    },
+    {
+      "id": "footer_disclaimer",
+      "name": "푸터 면책 문구 일치",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety_all_tabs",
+      "name": "모든 탭에서 안전 문구 노출",
+      "ok": true,
+      "detail": "4 tabs"
+    },
+    {
+      "id": "seed_count",
+      "name": "첫 방문 예시 데이터 큐브 5종 표시",
+      "ok": true,
+      "detail": "['감자', '소고기', '사과', '브로콜리', '바나나']"
+    },
+    {
+      "id": "seed_fifo_order",
+      "name": "FIFO 자동 정렬: 냉동 오래된 순(감자→소고기→사과→브로콜리→바나나)",
+      "ok": true,
+      "detail": "['감자', '소고기', '사과', '브로콜리', '바나나']"
+    },
+    {
+      "id": "seed_dday_red",
+      "name": "감자: 7일 기준 D-1 빨강",
+      "ok": true,
+      "detail": "D-1 · 빨강"
+    },
+    {
+      "id": "seed_dday_orange",
+      "name": "소고기: D-4 주황",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_dday_green",
+      "name": "브로콜리·사과: 여유 초록",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_direct_item",
+      "name": "비큐브 직접 재료(바나나) 표시 + 3일 기준 D-3 주황",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_stats",
+      "name": "요약 통계: 냉동 중 큐브 13 · D-2 이하 1 · 오늘 꺼낸 1",
+      "ok": true,
+      "detail": "('13', '1', '1')"
+    },
+    {
+      "id": "seed_cat_colors",
+      "name": "카테고리 색상 클래스 5종(곡류·단백질·채소·과일·간식)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_pending",
+      "name": "오늘 꺼낸 큐브(브로콜리) 섭취량 선택 버튼 4종",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tabbar",
+      "name": "하단 탭 4개(냉동고·기록·테스트·공유·백업)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tab_log",
+      "name": "기록 탭: 오늘 식단·미기록 섭취량 박스 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tab_test",
+      "name": "테스트 탭: 예시 테스트 2건(감자 3일 완료 / 소고기 진행 중)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tab_share",
+      "name": "공유·백업 탭: 오늘 식단·장보기 미리보기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "shelf_home14",
+      "name": "가정용 14일 전환: 감자 D-8 여유 초록 · D-2 이하 0",
+      "ok": true,
+      "detail": "D-8 · 여유"
+    },
+    {
+      "id": "shelf_home14_persist",
+      "name": "기준 선택 localStorage 저장(home14)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "shelf_direct_unchanged",
+      "name": "직접 재료(바나나)는 자체 3일 기한 유지(D-3 주황)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "shelf_cdc7_back",
+      "name": "질병관리청 7일로 복귀: 감자 D-1 빨강 · 임박 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "pending_resolve",
+      "name": "꺼낸 큐브 섭취량 선택 → 미기록 제거 + 기록 생성",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "pending_stock_separate",
+      "name": "섭취량 기록은 재고를 다시 건드리지 않음(브로콜리 4개 유지)",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "id": "pending_toast",
+      "name": "섭취량 기록 토스트",
+      "ok": true,
+      "detail": "브로콜리 · 다 먹음(으)로 기록했어요"
+    },
+    {
+      "id": "take_decrement",
+      "name": "−1 꺼내기: 재고 4→3 + 꺼낸 큐브(미기록) 생성 + 3초 Undo 토스트",
+      "ok": true,
+      "detail": "감자 1개를 꺼냈어요"
+    },
+    {
+      "id": "take_undo",
+      "name": "Toast 되돌리기: 재고 3→4 복원 + 미기록 제거",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "intake_refused",
+      "name": "꺼낸 뒤 '거부' 기록: 재고는 3 유지 · 거부 로그 생성",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "consume_last",
+      "name": "마지막 큐브 소진: 사과 냉동고 목록 제외 + 소진 목록 등장 + Undo 토스트",
+      "ok": true,
+      "detail": "사과 마지막 1개를 꺼냈어요 · 소진 목록으로 이동"
+    },
+    {
+      "id": "consume_undo",
+      "name": "소진 Undo: 사과 remaining 1로 복귀 + 냉동고 목록에 다시 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "toast_autohide",
+      "name": "3초 후 Undo 토스트 자동 사라짐",
+      "ok": true,
+      "detail": "사과 마지막 1개를 꺼냈어요 · 소진 목록으로 이동"
+    },
+    {
+      "id": "restore_from_list",
+      "name": "소진 목록 '복구' 버튼: 사과 remaining 1로 냉동고 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "detail_sheet",
+      "name": "재료 상세 sheet: 바나나 · 비큐브 · 남은 2/2개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "delete_item",
+      "name": "재료 삭제: 냉동고 제외 + 삭제 목록 표시 + Undo 토스트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "delete_undo",
+      "name": "삭제 Undo: 바나나 remaining 2 복원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "delete_restore_list",
+      "name": "삭제 목록 '복구'로 바나나 2개 복원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_empty_error",
+      "name": "이름 없이 추가 시 에러 안내",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_quickname_cat",
+      "name": "빠른 이름 선택 시 카테고리 자동(당근→채소)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_cube",
+      "name": "큐브 추가: 당근 3개 · 채소 · 냉동 2일 전 · 메모 저장",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_fifo_position",
+      "name": "FIFO 재정렬: 당근(D-2 냉동)이 소고기 다음·사과 앞",
+      "ok": true,
+      "detail": "['감자', '소고기', '당근', '사과', '브로콜리', '바나나']"
+    },
+    {
+      "id": "add_card_dday",
+      "name": "당근 D-5 여유 초록 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_direct",
+      "name": "비큐브 직접 추가: 떡뻥 2개 · 간식 · 5일 기한 · kind=direct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "add_direct_card",
+      "name": "떡뻥 카드: 비큐브 배지 · D-5 여유 초록",
+      "ok": true,
+      "detail": "D-5 · 여유"
+    },
+    {
+      "id": "cat_filter_fruit",
+      "name": "카테고리 필터(과일): 사과·바나나만 표시",
+      "ok": true,
+      "detail": "['사과', '바나나']"
+    },
+    {
+      "id": "cat_filter_all",
+      "name": "카테고리 전체 복귀(7종)",
+      "ok": true,
+      "detail": "['감자', '소고기', '당근', '사과', '브로콜리', '바나나', '떡뻥']"
+    },
+    {
+      "id": "reload_ok",
+      "name": "새로고침(재접속) 성공",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "persist_reload",
+      "name": "새로고침 후 localStorage 기록 유지(7종)",
+      "ok": true,
+      "detail": "['감자', '소고기', '당근', '사과', '브로콜리', '바나나', '떡뻥']"
+    },
+    {
+      "id": "test_start",
+      "name": "새 3일 테스트 시작: 달걀노른자 · 3일차까지 빈 기록 생성",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "id": "test_new_status",
+      "name": "새 테스트 상태: 진행 중 0/3일 · 1일차 기록 버튼 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day_sheet",
+      "name": "일차 기록 sheet 열림: 달걀노른자 · 1일차 날짜",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day1_save",
+      "name": "1일차 저장: 다 먹음 · 이상 없음 · 좋아해요 · 메모",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day1_status",
+      "name": "1일차 저장 후: 진행 중 1/3일 · 버튼에 다 먹음·이상 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day2_alert",
+      "name": "2일차 발진 기록 → 상태 '이상 반응 기록' + 결론에 소아과 상담 안내",
+      "ok": true,
+      "detail": "2일차에 '발진' 반응이 기록됐어요. 이 재료는 잠시 멈추고 소아과 선생님과 상담해 주세요."
+    },
+    {
+      "id": "day_validation",
+      "name": "섭취량만 고르고 저장 시 반응 선택 요구(저장 안 됨)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "test_reorder_up",
+      "name": "테스트 순서 ▲ 위로 이동: 달걀노른자가 2순위",
+      "ok": true,
+      "detail": "['감자', '달걀노른자', '소고기']"
+    },
+    {
+      "id": "test_order_display",
+      "name": "카드 순위 표시 갱신(2순위)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "test_reorder_down",
+      "name": "테스트 순서 ▼ 아래로 이동: 원래 순서 복귀",
+      "ok": true,
+      "detail": "['감자', '소고기', '달걀노른자']"
+    },
+    {
+      "id": "summary_open",
+      "name": "소아과 제출용 한 화면 요약 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary_content",
+      "name": "요약: 순서대로 3개 재료 · 일차별 섭취/반응/선호/메모 · 최종 상태",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary_recent",
+      "name": "요약: 최근 14일 동안 먹인 재료 목록 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary_disclaimer",
+      "name": "요약: 면책 문구 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "csv_filename",
+      "name": "CSV 파일명: 한입큐브_알레르기_테스트_오늘.csv",
+      "ok": true,
+      "detail": "한입큐브_알레르기_테스트_2026-12-24.csv"
+    },
+    {
+      "id": "csv_header",
+      "name": "CSV 헤더: 순서·재료·시작일·최종 상태 + 일차별 5열×3",
+      "ok": true,
+      "detail": "\"순서\",\"재료\",\"시작일\",\"최종 상태\",\"1일차 날짜\",\"1일차 섭취량\",\"1일차 이상 반응\",\"1일차 선호도\",\"1일차 메모\",\"2일차 날짜\",\"2일차 섭취량\",\"2일차 이상 반응\",\"2일차 선호도\",\"2일차 메모\",\"3일차 날짜\",\"3일차 섭취량\",\"3일차 이상 반응\",\"3일차 "
+    },
+    {
+      "id": "csv_rows",
+      "name": "CSV 3개 테스트 행: 감자(3일 완료·이상 없음) / 소고기(진행 중) / 달걀노른자(이상 반응 있음: 2일차 발진)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "share_today_preview",
+      "name": "오늘 식단 미리보기: 아이 이름·오늘 기록(사과 절반·감자 거부·브로콜리) + 임박 큐브",
+      "ok": true,
+      "detail": "🍼 12월 24일 (목) 식단 기록 (한입큐브)\n아이: 둥이\n• 08:05 사과 1개 — 다 먹음\n• 09:10 브로콜리 1개 — 다 먹음\n• 00:49 감자 1개 — 거부\n• 00:49 사과 1개 — 절반\n\n🚦 오늘 안에 먹이면 좋은 큐브: 감자(D-1)\n\n— 한입큐브"
+    },
+    {
+      "id": "share_copy_today",
+      "name": "오늘 식단 복사 버튼 → 클립보드에 동일 텍스트 + 토스트",
+      "ok": true,
+      "detail": "오늘 식단을 복사했어요. 카톡에 붙여넣어 보세요."
+    },
+    {
+      "id": "share_shopping_preview",
+      "name": "장보기 미리보기: 부족 재료(사과 1개 남음·당근 3? 최소) · 테스트 재료(달걀노른자)",
+      "ok": true,
+      "detail": "🛒 이번 주 장보기 리스트 (한입큐브)\n🍎 과일: 사과(1개 남음)\n🩺 테스트 재료: 달걀노른자\n\n— 한입큐브"
+    },
+    {
+      "id": "shopping_add",
+      "name": "장보기 메모 추가: 현미가루 저장·표시·미리보기 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "share_copy_shopping",
+      "name": "장보기 리스트 복사 → 클립보드에 부족 재료·직접 추가 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "shopping_remove",
+      "name": "장보기 메모 삭제 ✕ → 제거",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "backup_filename",
+      "name": "JSON 백업 파일명: 한입큐브_백업_오늘.json",
+      "ok": true,
+      "detail": "한입큐브_백업_2026-12-24.json"
+    },
+    {
+      "id": "backup_content",
+      "name": "JSON 백업 내용: app=hanipcube · 항목/기록/테스트/설정 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "clear_all",
+      "name": "모두 지우기: 항목 0 · 냉동고 빈 안내 + Undo 토스트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "clear_undo",
+      "name": "모두 지우기 Undo: 항목 7개 복원",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "id": "restore_backup",
+      "name": "백업 파일 복원: 항목 7·로그·테스트 3·아기 이름 복원 + 토스트",
+      "ok": true,
+      "detail": "백업 파일을 복원했어요"
+    },
+    {
+      "id": "restore_invalid",
+      "name": "잘못된 파일 복원 시 안내 토스트 + 기존 데이터 유지",
+      "ok": true,
+      "detail": "한입큐브 백업 파일이 아니에요. 파일을 확인해 주세요."
+    },
+    {
+      "id": "reseed",
+      "name": "예시 데이터로 되돌리기: 5종 시드 복원",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "id": "tip_default",
+      "name": "기본 상태: 쿠팡 자리 꺼짐 → 링크·대가성 문구 없이 '보관 준비 체크' 팁 카드만 표시",
+      "ok": true,
+      "detail": "보관 준비 체크\n냉동실 이름표, 이렇게 준비해 보세요\n\n큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요.\n\n1회분(15~30g) 큐브로 소분하고, 냉동한 날짜를 꼭"
+    },
+    {
+      "id": "guide_default",
+      "name": "기본 상태: 인쇄 라벨·식단표 PDF 자리 '준비 중' 비클릭 안내만 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guide_config_slots",
+      "name": "config.js에 coupang·guide 슬롯 존재(기본 enabled:false)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile_no_hscroll_freezer",
+      "name": "모바일(390px) 냉동고 가로 스크롤 0",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "mobile_no_hscroll_log",
+      "name": "모바일(390px) log 탭 가로 스크롤 0",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "mobile_no_hscroll_test",
+      "name": "모바일(390px) test 탭 가로 스크롤 0",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "mobile_no_hscroll_share",
+      "name": "모바일(390px) share 탭 가로 스크롤 0",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "touch_targets",
+      "name": "한 손 큰 버튼: −1 꺼내기 ≥ 52 · 섭취 버튼 ≥ 48 · 추가 버튼 ≥ 56 · 탭 ≥ 52 · 필터 ≥ 40",
+      "ok": true,
+      "detail": "{'take': 56, 'more': 56, 'intake': 54, 'add': 58, 'tab': 58, 'chip': 40, 'seg': 44}"
+    },
+    {
+      "id": "mobile_first_screen",
+      "name": "모바일 첫 화면: 보관 기준·꺼낸 큐브·(+재료 추가) 버튼까지 노출",
+      "ok": true,
+      "detail": "{'vh': 844, 'add': {'top': 652, 'bottom': 710, 'visible': True}, 'shelf': {'top': 252, 'bottom': 432, 'visible': True}, 'pending': {'top': 446, 'bottom': 638, 'visible': True}, 'firstCard': {'top': 777, 'bottom': 997, 'visible': True}}"
+    },
+    {
+      "id": "tip_enabled",
+      "name": "쿠팡 enabled=true 목업: 팁 카드에 링크(target=_blank, rel=sponsored noopener) + 대가성 문구 11px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guide_enabled",
+      "name": "가이드 enabled=true 목업: 인쇄 PDF 링크(target=_blank, rel=noopener) 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop_cards",
+      "name": "데스크톱(1280): 예시 큐브 5종 · 카드 가로형(item-actions 우측)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop_no_hscroll",
+      "name": "데스크톱 가로 스크롤 0",
+      "ok": true,
+      "detail": "1280/1280"
+    },
+    {
+      "id": "faq_open",
+      "name": "FAQ 펼침 동작",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "console_errors",
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "page_errors",
+      "name": "페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "failed_requests",
+      "name": "리소스 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "external_requests",
+      "name": "외부 요청 0건 (로컬·data·blob 제외)",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "metrics": {
+    "touch_heights": {
+      "take": 56,
+      "more": 56,
+      "intake": 54,
+      "add": 58,
+      "tab": 58,
+      "chip": 40,
+      "seg": 44
+    },
+    "first_screen": {
+      "vh": 844,
+      "add": {
+        "top": 652,
+        "bottom": 710,
+        "visible": true
+      },
+      "shelf": {
+        "top": 252,
+        "bottom": 432,
+        "visible": true
+      },
+      "pending": {
+        "top": 446,
+        "bottom": 638,
+        "visible": true
+      },
+      "firstCard": {
+        "top": 777,
+        "bottom": 997,
+        "visible": true
+      }
+    },
+    "request_count": 16
+  },
+  "generated_at": "2026-12-24T00:49:44.330589+09:00",
+  "today": "2026-12-24"
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFBF4">
+  <title>한입큐브 — 이유식 냉동 재료·큐브 기록 시스템 | 무료 육아 노트</title>
+  <meta name="description" content="이유식 큐브·냉동 재료를 선입선출 D-day 신호등(빨강·주황·초록)으로 정리하고, 꺼낸 개수와 실제 섭취량(다 먹음·절반·조금·거부)을 분리 기록하는 무료 웹툴. 3일 알레르기 테스트와 소아과 제출용 한 화면 요약·CSV, 가족 카톡 공유용 오늘 식단·장보기 리스트, JSON 백업·복원까지 로그인·설치 없이 브라우저에서 바로 쓰고 기록은 내 브라우저 localStorage에만 저장돼요.">
+  <meta name="keywords" content="이유식 큐브, 이유식 냉동, 이유식 큐브 기록, 이유식 기록장, 냉동실 정리, 선입선출 FIFO, 이유식 D-day, 이유식 보관 기한, 질병관리청 7일, 이유식 섭취량 기록, 3일 알레르기 테스트, 이유식 알레르기, 소아과 제출용 CSV, 이유식 식단표, 이유식 장보기 리스트, 이유식 라벨, 냉동 재료 기록, 무료 육아 웹툴, 한입큐브">
+  <meta name="author" content="koreansumilim.github.io">
+  <meta name="robots" content="index, follow">
+  <meta name="naver-site-verification" content="3ba6002abb587b645de423248470829396ab0608" />
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/baby-food-cube-tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="한입큐브">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="한입큐브 — 이유식 냉동 재료·큐브 기록 시스템">
+  <meta property="og:description" content="냉동실 이유식 큐브를 D-day 신호등으로 선입선출 정리하고, 꺼낸 개수와 실제 섭취량을 따로 기록. 3일 알레르기 테스트·소아과 제출용 CSV·카톡 공유·백업까지 무료로.">
+  <meta property="og:url" content="https://koreansumilim.github.io/baby-food-cube-tracker/">
+  <meta property="og:image" content="https://koreansumilim.github.io/baby-food-cube-tracker/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="한입큐브 — 이유식 냉동 큐브, 이름표처럼 한눈에">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="한입큐브 — 이유식 냉동 재료·큐브 기록 시스템">
+  <meta name="twitter:description" content="D-day 신호등 선입선출 큐브 정리, 꺼낸 개수·섭취량 분리 기록, 3일 알레르기 테스트, 소아과 제출용 CSV까지 무료 웹툴.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/baby-food-cube-tracker/previews/og.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="한입큐브">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "한입큐브 — 이유식 냉동 재료·큐브 기록 시스템",
+      "url": "https://koreansumilim.github.io/baby-food-cube-tracker/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "이유식 냉동 재료와 큐브를 선입선출 D-day 신호등으로 정리하고, 꺼낸 개수와 실제 섭취량을 분리 기록하며, 3일 알레르기 테스트·소아과 제출용 CSV·가족 공유·JSON 백업을 제공하는 무료 웹툴. 기록은 브라우저 localStorage에만 저장된다.",
+      "featureList": [
+        "꺼낸 개수와 실제 섭취량(다 먹음·절반·조금·거부) 분리 기록",
+        "전량 소진·삭제 3초 Undo와 소진·삭제 목록 복구",
+        "D-2 빨강·D-4 주황·여유 초록 D-day 신호등과 선입선출(FIFO) 정렬",
+        "질병관리청 7일 권장·가정용 14일 보관 기한 기준 선택",
+        "곡류·단백질·채소·과일·간식 색상 구분과 비큐브 직접 재료 추가",
+        "3일 알레르기 테스트와 소아과 제출용 한 화면 요약·CSV 다운로드",
+        "JSON 백업·복원과 오늘 식단·이번 주 장보기 리스트 원터치 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "한입큐브는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 로그인도, 앱 설치도 필요 없어요. 브라우저에서 열면 바로 쓰고, 광고를 위해 입력값을 어디로 보내지도 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기록한 내용은 어디에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 브라우저의 localStorage에만 저장돼요. 외부 서버로 전송되는 내용은 없고, 다른 사람이나 기기에서는 보이지 않아요. 휴대폰을 바꾸거나 브라우저 기록을 지우기 전에는 꼭 JSON 백업을 받아 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "꺼낸 개수와 실제 섭취량은 왜 따로 기록하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "큐브를 꺼내면 재고는 이미 1개 줄어든 것이고, 아기가 실제로 다 먹었는지·절반만 먹었는지·거부했는지는 재고와 별개로 남겨야 다음 식단과 알레르기 기록이 정확해지기 때문이에요. −1 꺼내기 뒤에 다 먹음·절반·조금·거부 중에서 고르면 돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보관 기한 기준은 어떻게 고르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "냉동고 화면 위의 기준 선택에서 질병관리청 7일 권장과 가정용 14일 중 하나를 고를 수 있어요. 고른 기준에 따라 모든 큐브의 D-day와 신호등 색(D-2 이하 빨강, D-3~4 주황, D-5 이상 초록)이 바로 다시 계산되고, 선입선출(FIFO) 순서로 정렬돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3일 알레르기 테스트는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "테스트 탭에서 새 재료 이름과 1일차 날짜를 넣고 시작한 뒤, 1일차·2일차·3일차 버튼을 눌러 섭취량·이상 반응·선호도·메모를 기록해요. 재료는 위아래 버튼으로 원하는 순서로 바꿀 수 있고, 3일 기록이 끝나면 이상 반응 유무로 다음 재료로 넘어갈지 판단할 수 있게 정리해 드려요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소아과에 보여 줄 요약과 CSV에는 무엇이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "테스트 탭의 소아과 제출용 한 화면 요약 보기에서 보호자가 정한 순서대로 재료·시작일·일차별 섭취량·이상 반응·선호도·메모·최종 상태를 한 화면으로 보고, 같은 내용을 CSV로 내려받을 수 있어요. 요약에는 아이 이름(선택)과 최근 14일 동안 먹인 재료 목록도 함께 담겨요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가족과 공유하거나 기록을 옮기려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공유·백업 탭에서 오늘 식단과 이번 주 장보기 리스트를 버튼 한 번으로 복사해 카톡에 붙여넣을 수 있어요. JSON 백업 다운로드로 전체 기록을 파일로 받아 두고, 다른 기기에서 백업 파일 복원으로 그대로 되살릴 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 도구가 의학적 진단을 대신하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성한 참고용 기록 도구이며, 의학적 진단이나 처방이 아닙니다. 알레르기 반응이 의심되면 즉시 소아과 전문의와 상담하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="한입큐브 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="bm bm-1"></span><span class="bm bm-2"></span>
+          <span class="bm bm-3"></span><span class="bm bm-4"></span>
+        </span>
+        <span class="brand-text">
+          <strong>한입큐브</strong>
+          <small>이유식 냉동 재료·큐브 기록</small>
+        </span>
+      </a>
+      <span class="local-pill" title="모든 기록은 이 브라우저에만 저장돼요">🔒 내 기기에만 저장</span>
+    </header>
+
+    <p class="safety-note" role="note">
+      <span class="safety-icon" aria-hidden="true">🌡️</span>
+      <span>보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성했습니다. 의학적 진단이나 처방이 아닙니다.</span>
+    </p>
+
+    <main id="appMain">
+      <!-- ============================ 냉동고 ============================ -->
+      <section class="panel" id="panel-freezer" role="tabpanel" aria-labelledby="tab-freezer" data-panel="freezer">
+        <div class="stat-strip" id="statStrip" aria-label="냉동고 요약">
+          <div class="stat stat-peach"><span class="stat-num" id="statCubes">0</span><span class="stat-label">냉동 중 큐브</span></div>
+          <div class="stat stat-red"><span class="stat-num" id="statUrgent">0</span><span class="stat-label">D-2 이하 임박</span></div>
+          <div class="stat stat-sage"><span class="stat-num" id="statToday">0</span><span class="stat-label">오늘 꺼낸 큐브</span></div>
+        </div>
+
+        <section class="shelf-box" aria-labelledby="shelfTitle">
+          <div class="shelf-head">
+            <h2 id="shelfTitle">보관 기한 기준</h2>
+            <span class="shelf-hint">바꾸면 D-day가 바로 다시 계산돼요</span>
+          </div>
+          <div class="seg shelf-seg" role="group" aria-label="보관 기한 기준 선택">
+            <button type="button" class="seg-btn is-active" data-shelf="cdc7" aria-pressed="true">질병관리청 7일 권장</button>
+            <button type="button" class="seg-btn" data-shelf="home14" aria-pressed="false">가정용 14일</button>
+          </div>
+          <p class="signal-legend">
+            <span class="dday dday-red">D-2 빨강</span>
+            <span class="dday dday-orange">D-4 주황</span>
+            <span class="dday dday-green">여유 초록</span>
+            <span class="legend-note">먼저 냉동한 순서(FIFO)로 자동 정렬</span>
+          </p>
+        </section>
+
+        <section class="pending-box" id="pendingBox" aria-labelledby="pendingTitle" hidden>
+          <div class="pending-head">
+            <h2 id="pendingTitle">오늘 꺼낸 큐브</h2>
+            <span>재고는 이미 −1 · 실제로 얼마나 먹었나요?</span>
+          </div>
+          <div id="pendingList" class="pending-list"></div>
+        </section>
+
+        <div class="freezer-toolbar">
+          <button type="button" class="btn-add" id="openAddBtn" data-action="open-add">＋ 재료 추가</button>
+          <div class="cat-filter" id="catFilter" role="group" aria-label="카테고리로 보기">
+            <button type="button" class="mini-chip is-active" data-cat="all" aria-pressed="true">전체</button>
+            <button type="button" class="mini-chip" data-cat="grain" aria-pressed="false">🌾 곡류</button>
+            <button type="button" class="mini-chip" data-cat="protein" aria-pressed="false">🍗 단백질</button>
+            <button type="button" class="mini-chip" data-cat="veggie" aria-pressed="false">🥦 채소</button>
+            <button type="button" class="mini-chip" data-cat="fruit" aria-pressed="false">🍎 과일</button>
+            <button type="button" class="mini-chip" data-cat="snack" aria-pressed="false">🍪 간식</button>
+          </div>
+        </div>
+
+        <div id="freezerList" class="item-list" aria-live="polite"></div>
+        <p class="empty-note" id="freezerEmpty" hidden>냉동고가 비었어요. <strong>＋ 재료 추가</strong>로 첫 큐브를 넣어 보세요.</p>
+
+        <section class="consumed-sec" id="consumedSec" aria-labelledby="consumedTitle" hidden>
+          <div class="consumed-head">
+            <h2 id="consumedTitle">소진·삭제 목록</h2>
+            <span>실수로 지웠거나 다 먹은 기록도 여기서 되돌릴 수 있어요</span>
+          </div>
+          <div id="consumedList" class="consumed-list"></div>
+        </section>
+
+        <section class="tip-card" id="tipCard" aria-labelledby="tipTitle"></section>
+      </section>
+
+      <!-- ============================ 기록 ============================ -->
+      <section class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" data-panel="log" hidden>
+        <div class="panel-head">
+          <h2>식단 기록</h2>
+          <p>꺼낸 개수와 실제 섭취량을 따로 남겨요. 섭취량은 나중에 바꿀 수 있어요.</p>
+        </div>
+
+        <section class="pending-box" id="logPendingBox" aria-labelledby="logPendingTitle" hidden>
+          <div class="pending-head">
+            <h2 id="logPendingTitle">섭취량 미기록</h2>
+            <span>오늘 꺼낸 큐브의 실제 섭취량을 골라 주세요</span>
+          </div>
+          <div id="logPendingList" class="pending-list"></div>
+        </section>
+
+        <div class="range-row" id="rangeRow" role="group" aria-label="기록 기간">
+          <button type="button" class="mini-chip" data-range="today" aria-pressed="false">오늘</button>
+          <button type="button" class="mini-chip is-active" data-range="7d" aria-pressed="true">최근 7일</button>
+          <button type="button" class="mini-chip" data-range="all" aria-pressed="false">전체</button>
+        </div>
+
+        <div id="logList" class="log-list" aria-live="polite"></div>
+        <p class="empty-note" id="logEmpty" hidden>아직 식단 기록이 없어요. 냉동고에서 <strong>−1 꺼내기</strong> 후 섭취량을 골라 보세요.</p>
+      </section>
+
+      <!-- ============================ 테스트 ============================ -->
+      <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" data-panel="test" hidden>
+        <div class="panel-head">
+          <h2>3일 알레르기 테스트</h2>
+          <p>새 재료를 3일 동안 조금씩 먹이며 섭취량·이상 반응·선호도를 기록해요. 순서는 위아래 버튼으로 바꿀 수 있어요.</p>
+        </div>
+
+        <form class="test-new card-soft" id="testForm" novalidate>
+          <div class="test-new-row">
+            <label class="field"><span>새 재료 이름</span>
+              <input id="testName" name="ingredient" type="text" maxlength="20" list="itemNames" placeholder="예: 달걀노른자" autocomplete="off" required>
+            </label>
+            <label class="field"><span>1일차 날짜</span>
+              <input id="testStart" name="start" type="date" required>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary big" id="testStartBtn">🩺 3일 테스트 시작</button>
+        </form>
+        <datalist id="itemNames"></datalist>
+
+        <div class="test-toolbar">
+          <h3>진행 중인 테스트 <span id="testCount" class="count-badge">0</span></h3>
+          <button type="button" class="btn-soft" id="openSummaryBtn" data-action="open-summary">📋 소아과 제출용 한 화면 요약 보기</button>
+        </div>
+
+        <div id="testList" class="test-list" aria-live="polite"></div>
+        <p class="empty-note" id="testEmpty" hidden>아직 시작한 테스트가 없어요. 위에서 새 재료 이름을 넣고 시작해 보세요.</p>
+      </section>
+
+      <!-- ============================ 공유·백업 ============================ -->
+      <section class="panel" id="panel-share" role="tabpanel" aria-labelledby="tab-share" data-panel="share" hidden>
+        <div class="panel-head">
+          <h2>가족 공유 · 백업</h2>
+          <p>한 번 누르면 카톡에 붙여넣을 수 있게 복사돼요. 기록은 이 기기에만 저장되니 백업도 챙겨 두세요.</p>
+        </div>
+
+        <section class="card-soft share-block" aria-labelledby="todayShareTitle">
+          <div class="share-head">
+            <h3 id="todayShareTitle">🍼 오늘 식단</h3>
+            <button type="button" class="btn-primary" data-action="copy-today">오늘 식단 복사</button>
+          </div>
+          <pre class="share-preview" id="todayPreview"></pre>
+        </section>
+
+        <section class="card-soft share-block" aria-labelledby="shopShareTitle">
+          <div class="share-head">
+            <h3 id="shopShareTitle">🛒 이번 주 장보기 리스트</h3>
+            <button type="button" class="btn-primary" data-action="copy-shopping">장보기 리스트 복사</button>
+          </div>
+          <pre class="share-preview" id="shoppingPreview"></pre>
+          <form class="shop-form" id="shopForm">
+            <label class="sr-only" for="shopInput">장보기 메모 추가</label>
+            <input id="shopInput" type="text" maxlength="30" placeholder="장보기 메모 추가 (예: 현미가루)">
+            <button type="submit" class="btn-soft">추가</button>
+          </form>
+          <div id="shopManual" class="shop-manual"></div>
+        </section>
+
+        <section class="card-soft backup-block" aria-labelledby="backupTitle">
+          <h3 id="backupTitle">💾 백업 &amp; 복원</h3>
+          <label class="field"><span>아기 이름 (선택 · 요약과 CSV에 표시돼요)</span>
+            <input id="babyName" type="text" maxlength="12" placeholder="예: 둥이" autocomplete="off">
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" data-action="backup">JSON 백업 다운로드</button>
+            <label class="btn-soft file-btn">백업 파일 복원
+              <input id="restoreInput" type="file" accept="application/json,.json">
+            </label>
+          </div>
+          <p class="hint">모든 기록은 이 브라우저의 localStorage에만 저장돼요. 외부 서버로 보내는 내용은 0건이에요.</p>
+          <div class="btn-row btn-row-spread">
+            <button type="button" class="btn-ghost" data-action="reseed">예시 데이터로 되돌리기</button>
+            <button type="button" class="btn-ghost danger" data-action="clear-all">모두 지우기</button>
+          </div>
+        </section>
+
+        <section class="guide-slot" id="guideSlot" hidden></section>
+      </section>
+
+      <!-- ============================ FAQ ============================ -->
+      <section class="faq" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+        <details class="faq-item">
+          <summary>한입큐브는 무료인가요?</summary>
+          <p>네. 로그인도, 앱 설치도 필요 없어요. 브라우저에서 열면 바로 쓰고, 광고를 위해 입력값을 어디로 보내지도 않아요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>기록한 내용은 어디에 저장되나요?</summary>
+          <p>이 브라우저의 localStorage에만 저장돼요. 외부 서버로 전송되는 내용은 없고, 다른 사람이나 기기에서는 보이지 않아요. 휴대폰을 바꾸거나 브라우저 기록을 지우기 전에는 꼭 JSON 백업을 받아 두세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>꺼낸 개수와 실제 섭취량은 왜 따로 기록하나요?</summary>
+          <p>큐브를 꺼내면 재고는 이미 1개 줄어든 것이고, 아기가 실제로 다 먹었는지·절반만 먹었는지·거부했는지는 재고와 별개로 남겨야 다음 식단과 알레르기 기록이 정확해지기 때문이에요. −1 꺼내기 뒤에 다 먹음·절반·조금·거부 중에서 고르면 돼요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>보관 기한 기준은 어떻게 고르나요?</summary>
+          <p>냉동고 화면 위의 기준 선택에서 질병관리청 7일 권장과 가정용 14일 중 하나를 고를 수 있어요. 고른 기준에 따라 모든 큐브의 D-day와 신호등 색(D-2 이하 빨강, D-3~4 주황, D-5 이상 초록)이 바로 다시 계산되고, 선입선출(FIFO) 순서로 정렬돼요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>3일 알레르기 테스트는 어떻게 하나요?</summary>
+          <p>테스트 탭에서 새 재료 이름과 1일차 날짜를 넣고 시작한 뒤, 1일차·2일차·3일차 버튼을 눌러 섭취량·이상 반응·선호도·메모를 기록해요. 재료는 위아래 버튼으로 원하는 순서로 바꿀 수 있고, 3일 기록이 끝나면 이상 반응 유무로 다음 재료로 넘어갈지 판단할 수 있게 정리해 드려요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>소아과에 보여 줄 요약과 CSV에는 무엇이 들어가나요?</summary>
+          <p>테스트 탭의 소아과 제출용 한 화면 요약 보기에서 보호자가 정한 순서대로 재료·시작일·일차별 섭취량·이상 반응·선호도·메모·최종 상태를 한 화면으로 보고, 같은 내용을 CSV로 내려받을 수 있어요. 요약에는 아이 이름(선택)과 최근 14일 동안 먹인 재료 목록도 함께 담겨요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>가족과 공유하거나 기록을 옮기려면 어떻게 하나요?</summary>
+          <p>공유·백업 탭에서 오늘 식단과 이번 주 장보기 리스트를 버튼 한 번으로 복사해 카톡에 붙여넣을 수 있어요. JSON 백업 다운로드로 전체 기록을 파일로 받아 두고, 다른 기기에서 백업 파일 복원으로 그대로 되살릴 수 있어요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>이 도구가 의학적 진단을 대신하나요?</summary>
+          <p>아니요. 보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성한 참고용 기록 도구이며, 의학적 진단이나 처방이 아닙니다. 알레르기 반응이 의심되면 즉시 소아과 전문의와 상담하세요.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 한입큐브 · 이유식 냉동 재료·큐브 기록 시스템</p>
+      <p class="footer-note">보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성했습니다. 의학적 진단이나 처방이 아닙니다.</p>
+    </footer>
+
+    <!-- Bottom tab bar -->
+    <nav class="tabbar" role="tablist" aria-label="한입큐브 주요 화면">
+      <button type="button" class="tab-btn is-active" id="tab-freezer" role="tab" aria-selected="true" aria-controls="panel-freezer" data-tab="freezer">
+        <span class="tab-icon" aria-hidden="true">🧊</span><span class="tab-label">냉동고</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-log" role="tab" aria-selected="false" aria-controls="panel-log" data-tab="log">
+        <span class="tab-icon" aria-hidden="true">📒</span><span class="tab-label">기록</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-test" role="tab" aria-selected="false" aria-controls="panel-test" data-tab="test">
+        <span class="tab-icon" aria-hidden="true">🩺</span><span class="tab-label">테스트</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-share" role="tab" aria-selected="false" aria-controls="panel-share" data-tab="share">
+        <span class="tab-icon" aria-hidden="true">📤</span><span class="tab-label">공유·백업</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="assertive" hidden>
+      <span class="toast-msg" id="toastMsg"></span>
+      <button type="button" class="toast-undo" id="toastUndo" hidden>되돌리기</button>
+    </div>
+
+    <!-- ============ 재료 추가 sheet ============ -->
+    <div class="sheet-overlay" id="addSheet" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="addSheetTitle">재료 추가</h2>
+          <button type="button" class="icon-btn" data-close="addSheet" aria-label="재료 추가 닫기">✕</button>
+        </div>
+        <form id="addForm" novalidate>
+          <div class="seg" role="group" aria-label="재료 종류">
+            <button type="button" class="seg-btn is-active" data-kind="cube" aria-pressed="true">🧊 큐브 (냉동)</button>
+            <button type="button" class="seg-btn" data-kind="direct" aria-pressed="false">🍌 비큐브 (직접)</button>
+          </div>
+          <label class="field"><span>이름</span>
+            <input id="addName" name="name" type="text" maxlength="20" placeholder="예: 감자, 소고기, 바나나" autocomplete="off" required>
+          </label>
+          <div class="quick-names" id="quickNames" aria-label="빠른 이름">
+            <button type="button" class="q-chip" data-q="감자">감자</button>
+            <button type="button" class="q-chip" data-q="소고기">소고기</button>
+            <button type="button" class="q-chip" data-q="닭고기">닭고기</button>
+            <button type="button" class="q-chip" data-q="브로콜리">브로콜리</button>
+            <button type="button" class="q-chip" data-q="당근">당근</button>
+            <button type="button" class="q-chip" data-q="애호박">애호박</button>
+            <button type="button" class="q-chip" data-q="사과">사과</button>
+            <button type="button" class="q-chip" data-q="바나나">바나나</button>
+            <button type="button" class="q-chip" data-q="떡뻥">떡뻥</button>
+          </div>
+          <fieldset class="field">
+            <legend>카테고리</legend>
+            <div class="cat-picks" id="catPicks">
+              <button type="button" class="cat-pick cat-grain is-active" data-cat="grain" aria-pressed="true">🌾 곡류</button>
+              <button type="button" class="cat-pick cat-protein" data-cat="protein" aria-pressed="false">🍗 단백질</button>
+              <button type="button" class="cat-pick cat-veggie" data-cat="veggie" aria-pressed="false">🥦 채소</button>
+              <button type="button" class="cat-pick cat-fruit" data-cat="fruit" aria-pressed="false">🍎 과일</button>
+              <button type="button" class="cat-pick cat-snack" data-cat="snack" aria-pressed="false">🍪 간식</button>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <div class="field">
+              <label for="addCount" id="addCountLabel">몇 개 만들었나요?</label>
+              <div class="stepper">
+                <button type="button" id="countMinus" aria-label="개수 줄이기">−</button>
+                <input id="addCount" type="number" inputmode="numeric" min="1" max="99" value="6">
+                <button type="button" id="countPlus" aria-label="개수 늘리기">＋</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="addDate" id="addDateLabel">냉동한 날</label>
+              <input id="addDate" type="date">
+            </div>
+          </div>
+          <div class="field" id="directShelfField" hidden>
+            <label for="addShelfDays">보관 기한 (직접 재료)</label>
+            <select id="addShelfDays">
+              <option value="1">1일</option>
+              <option value="2">2일</option>
+              <option value="3" selected>3일</option>
+              <option value="5">5일</option>
+              <option value="7">7일</option>
+            </select>
+          </div>
+          <label class="field"><span>메모 (선택)</span>
+            <input id="addMemo" type="text" maxlength="40" placeholder="예: 무염, 곱게 갈기">
+          </label>
+          <p class="form-error" id="addError" role="alert" hidden></p>
+          <button type="submit" class="btn-primary big" id="addSubmit">🧊 냉동고에 넣기</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ 재료 상세 sheet ============ -->
+    <div class="sheet-overlay" id="itemSheet" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemSheetTitle">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="itemSheetTitle">재료 정보</h2>
+          <button type="button" class="icon-btn" data-close="itemSheet" aria-label="재료 정보 닫기">✕</button>
+        </div>
+        <div id="itemSheetBody"></div>
+        <div class="btn-row btn-row-spread">
+          <button type="button" class="btn-soft" data-action="item-delete" id="itemDeleteBtn">🗑 삭제</button>
+          <button type="button" class="btn-ghost" data-close="itemSheet">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 알레르기 일차 기록 sheet ============ -->
+    <div class="sheet-overlay" id="daySheet" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="daySheetTitle">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="daySheetTitle">1일차 기록</h2>
+          <button type="button" class="icon-btn" data-close="daySheet" aria-label="일차 기록 닫기">✕</button>
+        </div>
+        <p class="sheet-sub" id="daySheetSub"></p>
+        <fieldset class="field">
+          <legend>섭취량</legend>
+          <div class="opt-row" id="dayIntake" role="group" aria-label="섭취량">
+            <button type="button" class="opt-btn" data-day-intake="all" aria-pressed="false">😋 다 먹음</button>
+            <button type="button" class="opt-btn" data-day-intake="half" aria-pressed="false">🙂 절반</button>
+            <button type="button" class="opt-btn" data-day-intake="little" aria-pressed="false">😐 조금</button>
+            <button type="button" class="opt-btn" data-day-intake="refused" aria-pressed="false">🙅 거부</button>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>이상 반응</legend>
+          <div class="opt-grid" id="dayReaction" role="group" aria-label="이상 반응">
+            <button type="button" class="opt-btn" data-day-reaction="none" aria-pressed="false">✅ 이상 없음</button>
+            <button type="button" class="opt-btn" data-day-reaction="rash" aria-pressed="false">🔴 발진</button>
+            <button type="button" class="opt-btn" data-day-reaction="redness" aria-pressed="false">🌡️ 입 주변 붉어짐</button>
+            <button type="button" class="opt-btn" data-day-reaction="diarrhea" aria-pressed="false">💧 설사</button>
+            <button type="button" class="opt-btn" data-day-reaction="vomit" aria-pressed="false">🤢 구토</button>
+            <button type="button" class="opt-btn" data-day-reaction="other" aria-pressed="false">❓ 기타</button>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>선호도</legend>
+          <div class="opt-row" id="dayPref" role="group" aria-label="선호도">
+            <button type="button" class="opt-btn" data-day-pref="like" aria-pressed="false">😍 좋아해요</button>
+            <button type="button" class="opt-btn" data-day-pref="ok" aria-pressed="false">🙂 보통</button>
+            <button type="button" class="opt-btn" data-day-pref="dislike" aria-pressed="false">😖 싫어해요</button>
+          </div>
+        </fieldset>
+        <label class="field"><span>메모</span>
+          <input id="dayMemo" type="text" maxlength="80" placeholder="예: 오후에 볼에 붉은 기가 살짝">
+        </label>
+        <button type="button" class="btn-primary big" id="daySaveBtn">이 날 기록 저장</button>
+      </div>
+    </div>
+
+    <!-- ============ 소아과 제출용 요약 sheet ============ -->
+    <div class="sheet-overlay" id="summarySheet" hidden>
+      <div class="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="summaryTitle">소아과 제출용 요약</h2>
+          <button type="button" class="icon-btn" data-close="summarySheet" aria-label="요약 닫기">✕</button>
+        </div>
+        <div id="summaryContent" class="summary-content"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-action="download-allergy-csv">CSV 다운로드</button>
+          <button type="button" class="btn-soft" data-action="print-summary">인쇄하기</button>
+          <button type="button" class="btn-ghost" data-close="summarySheet">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
