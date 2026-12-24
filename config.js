@@ -30,13 +30,13 @@ window.BABY_FOOD_CONFIG = {
 
   /* 쿠팡 파트너스 '이유식 준비물 체크리스트' — 용기 · 조리도구 · 라벨 3종 */
   coupang: {
-    enabled: false,
+    enabled: true,
     badge: '보관 준비 체크',
     title: '이유식 준비물 체크리스트',
     lead: '큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요. 준비물 세 가지만 미리 챙겨 두세요.',
     footerTip: '개봉한 큐브는 해동 후 재냉동하지 말고 그날 다 먹여요.',
     ctaLabel: '살펴보기',
-    disclosure: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.'
+    disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 
   /* 준비 체크리스트 3종 — url 이 있는 항목만 링크로 연결됩니다 */
@@ -45,31 +45,31 @@ window.BABY_FOOD_CONFIG = {
       id: 'container',
       slot: '용기',
       emoji: '🧊',
-      title: '이유식 큐브 트레이 (실리콘 용기)',
-      note: '1회분(15~30g)씩 얼리고 칸마다 톡톡 눌러 꺼내는 실리콘 큐브 트레이예요.',
+      title: '퍼기 이중 밀폐 슬림 멀티 실리콘 이유식 큐브 4구 (200ml, 웜그레이, 2개)',
+      note: '15,920원 · 상품평 7,981 — 1회분씩 얼리고 칸마다 톡톡 눌러 꺼내는 이중 밀폐 실리콘 큐브예요.',
       ctaLabel: '큐브 트레이 살펴보기',
-      productNo: '',
-      url: ''
+      productNo: '8750130042',
+      url: 'https://link.coupang.com/a/jJtb9Hmwp2'
     },
     {
       id: 'tool',
       slot: '조리도구',
       emoji: '🥄',
-      title: '이유식 조리도구 (미니 블렌더 · 매셔 · 찜기)',
-      note: '소량을 곱게 갈고 으깨기 좋은 미니 블렌더나 매셔, 찜기 중 손에 편한 것부터 준비해요.',
-      ctaLabel: '조리도구 살펴보기',
-      productNo: '',
-      url: ''
+      title: '매직쉐프 이유식 미니 믹서기 초고속 블렌더 (MBL-Q3000B)',
+      note: '56,510원 · 상품평 323 — 소량을 곱게 갈기 좋은 이유식 전용 미니 블렌더예요.',
+      ctaLabel: '미니 블렌더 살펴보기',
+      productNo: '8943333291',
+      url: 'https://link.coupang.com/a/jJtfak257I'
     },
     {
       id: 'label',
       slot: '라벨',
       emoji: '🏷️',
-      title: '방수 네임라벨 · 냉동용 라벨 스티커',
-      note: '냉동실 습기에 번지지 않는 방수 라벨에 재료와 냉동한 날을 적어 두면 선입선출이 쉬워요.',
+      title: '방수 냉장고 라벨지 100개 + 네임펜 3개 (1세트)',
+      note: '8,300원 · 상품평 597 — 냉동실 습기에 번지지 않는 방수 라벨에 재료와 냉동한 날을 적어 두면 선입선출이 쉬워요.',
       ctaLabel: '라벨 스티커 살펴보기',
-      productNo: '',
-      url: ''
+      productNo: '2022405617',
+      url: 'https://link.coupang.com/a/jJthjBq4hE'
     }
   ],
 

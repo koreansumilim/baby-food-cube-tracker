@@ -1,6 +1,6 @@
 {
-  "total": 123,
-  "passed": 123,
+  "total": 124,
+  "passed": 124,
   "failed": 0,
   "results": [
     {
@@ -25,7 +25,7 @@
       "id": "http_config.js",
       "name": "로컬 HTTP 200 · config.js",
       "ok": true,
-      "detail": "200 3966b"
+      "detail": "200 4214b"
     },
     {
       "id": "http_manifest.webmanifest",
@@ -37,7 +37,7 @@
       "id": "http_previews/og.png",
       "name": "로컬 HTTP 200 · previews/og.png",
       "ok": true,
-      "detail": "200 80101b"
+      "detail": "200 79942b"
     },
     {
       "id": "http_icons/icon-192.png",
@@ -547,7 +547,7 @@
       "id": "share_today_preview",
       "name": "오늘 식단 미리보기: 아이 이름·오늘 기록(사과 절반·감자 거부·브로콜리) + 임박 큐브",
       "ok": true,
-      "detail": "🍼 12월 24일 (목) 식단 기록 (한입보드)\n아이: 둥이\n• 08:05 사과 1개 — 다 먹음\n• 09:10 브로콜리 1개 — 다 먹음\n• 11:01 감자 1개 — 거부\n• 11:01 사과 1개 — 절반\n\n🚦 오늘 안에 먹이면 좋은 큐브: 감자(D-1)\n\n— 한입보드"
+      "detail": "🍼 12월 24일 (목) 식단 기록 (한입보드)\n아이: 둥이\n• 08:05 사과 1개 — 다 먹음\n• 09:10 브로콜리 1개 — 다 먹음\n• 11:24 감자 1개 — 거부\n• 11:24 사과 1개 — 절반\n\n🚦 오늘 안에 먹이면 좋은 큐브: 감자(D-1)\n\n— 한입보드"
     },
     {
       "id": "share_copy_today",
@@ -625,19 +625,25 @@
       "id": "tip_checklist",
       "name": "기본: '보관 준비 체크' 준비물 체크리스트 3종(용기·조리도구·라벨) 카드",
       "ok": true,
-      "detail": "보관 준비 체크\n이유식 준비물 체크리스트\n\n큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요. 준비물 세 가지만 미리 챙겨 두세요.\n\n1\n🧊 용기\n이유식 큐브 트레이 (실리콘 용기)\n\n1회분(15~30"
+      "detail": "보관 준비 체크\n이유식 준비물 체크리스트\n\n큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요. 준비물 세 가지만 미리 챙겨 두세요.\n\n1\n🧊 용기\n퍼기 이중 밀폐 슬림 멀티 실리콘 이유식 큐브 4구 ("
     },
     {
       "id": "tip_disclosure_text",
-      "name": "공정위 대가성 문구 원문 설정",
+      "name": "쿠팡 파트너스 공식 대가성 문구 원문 설정",
       "ok": true,
-      "detail": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다."
+      "detail": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     },
     {
-      "id": "tip_links_off",
-      "name": "기본 상태: 링크 미발급 → 체크리스트에 링크·대가성 문구 없음",
+      "id": "tip_links_active",
+      "name": "준비물 체크리스트 3종 링크 활성(target=_blank, rel=sponsored noopener) + 하단 11px 대가성 문구",
       "ok": true,
-      "detail": ""
+      "detail": "['https://link.coupang.com/a/jJtb9Hmwp2', 'https://link.coupang.com/a/jJtfak257I', 'https://link.coupang.com/a/jJthjBq4hE']"
+    },
+    {
+      "id": "tip_links_products",
+      "name": "쿠팡 상품 3종 productNo·단축 URL·상품명·가격 참고 문구 일치(용기→조리도구→라벨)",
+      "ok": true,
+      "detail": "[('8750130042', 'https://link.coupang.com/a/jJtb9Hmwp2'), ('8943333291', 'https://link.coupang.com/a/jJtfak257I'), ('2022405617', 'https://link.coupang.com/a/jJthjBq4hE')]"
     },
     {
       "id": "guide_default",
@@ -777,6 +783,6 @@
     },
     "request_count": 16
   },
-  "generated_at": "2026-12-24T11:02:08.810240+09:00",
+  "generated_at": "2026-12-24T11:25:06.433855+09:00",
   "today": "2026-12-24"
 }

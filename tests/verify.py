@@ -644,8 +644,8 @@ def run():
                   and pg.locator("#tipCard .check-item").count() == 3
                   and [i.get("slot") for i in ccfg] == ["용기", "조리도구", "라벨"]
                   and pg.locator("#tipCard .check-cat").all_inner_texts() == ["🧊 용기", "🥄 조리도구", "🏷️ 라벨"], tip_text[:120])
-            check("tip_disclosure_text", "공정위 대가성 문구 원문 설정",
-                  disclosure_txt == "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.", disclosure_txt)
+            check("tip_disclosure_text", "쿠팡 파트너스 공식 대가성 문구 원문 설정",
+                  disclosure_txt == "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.", disclosure_txt)
             if c_enabled and all(i.get("url") for i in ccfg):
                 links = pg.locator("#tipCard a.check-cta")
                 hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
@@ -655,6 +655,12 @@ def run():
                       and all(links.nth(i).get_attribute("target") == "_blank" and links.nth(i).get_attribute("rel") == "sponsored noopener" for i in range(3))
                       and disc.count() == 1 and disc.inner_text() == disclosure_txt
                       and disc.evaluate("el => getComputedStyle(el).fontSize") == "11px", hrefs)
+                check("tip_links_products", "쿠팡 상품 3종 productNo·단축 URL·상품명·가격 참고 문구 일치(용기→조리도구→라벨)",
+                      [i.get("productNo") for i in ccfg] == ["8750130042", "8943333291", "2022405617"]
+                      and [i.get("url") for i in ccfg] == ["https://link.coupang.com/a/jJtb9Hmwp2", "https://link.coupang.com/a/jJtfak257I", "https://link.coupang.com/a/jJthjBq4hE"]
+                      and all(i.get("title") and i.get("note") and "원" in i.get("note") for i in ccfg)
+                      and "퍼기" in ccfg[0]["title"] and "매직쉐프" in ccfg[1]["title"] and "라벨" in ccfg[2]["title"],
+                      [(i.get("productNo"), i.get("url")) for i in ccfg])
             else:
                 check("tip_links_off", "기본 상태: 링크 미발급 → 체크리스트에 링크·대가성 문구 없음",
                       pg.locator("#tipCard a").count() == 0 and pg.locator("#tipCard .ad-disclosure").count() == 0)
