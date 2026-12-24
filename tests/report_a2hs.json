@@ -1,0 +1,327 @@
+{
+  "tool": "baby-food-cube-tracker",
+  "date": "2026-12-24 15:13:47",
+  "passed": 46,
+  "total": 46,
+  "failed": 0,
+  "results": [
+    {
+      "id": "static.a2hs_exists",
+      "name": "a2hs.js 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.shared_identical",
+      "name": "a2hs.js == projects/shared/a2hs.js (sha256)",
+      "ok": true,
+      "detail": "4ba0ab30fcb1b531a0617419cbc381de9a66cd31d522cfcd8862d4a02916bf4b vs 4ba0ab30fcb1b531a0617419cbc381de9a66cd31d522cfcd8862d4a02916bf4b"
+    },
+    {
+      "id": "static.script_tag",
+      "name": "index.html에 <script src=\"a2hs.js\"> 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.placeholder_once",
+      "name": "index.html에 [data-a2hs] placeholder 1개",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "d.single_button",
+      "name": "데스크톱: [data-a2hs] 버튼 정확히 1개 · 보임",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "d.label",
+      "name": "데스크톱: 버튼 라벨 = '홈 화면에 추가'",
+      "ok": true,
+      "detail": "홈 화면에 추가"
+    },
+    {
+      "id": "d.aria",
+      "name": "데스크톱: aria-label에 라벨 포함",
+      "ok": true,
+      "detail": "홈 화면에 추가 — 바탕화면에 바로가기 만들기"
+    },
+    {
+      "id": "d.no_desc_text",
+      "name": "데스크톱: 버튼 아래·주변 상시 설명글 없음 (slot 텍스트 = 라벨뿐)",
+      "ok": true,
+      "detail": "홈 화면에 추가"
+    },
+    {
+      "id": "d.height",
+      "name": "데스크톱: 버튼 높이 ≥ 44px",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "id": "d.region",
+      "name": "데스크톱: footer 안에 배치",
+      "ok": true,
+      "detail": "footer"
+    },
+    {
+      "id": "d.overflow",
+      "name": "데스크톱: 가로 스크롤 없음 (1280px)",
+      "ok": true,
+      "detail": "{'doc': 1280, 'win': 1280}"
+    },
+    {
+      "id": "d.hit",
+      "name": "데스크톱: 버튼이 다른 요소에 가리지 않음",
+      "ok": true,
+      "detail": "{'ok': True, 'hit': 'a2hs-label', 'top': 691, 'bottom': 735}"
+    },
+    {
+      "id": "d.console_errors",
+      "name": "데스크톱: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "d.page_errors",
+      "name": "데스크톱: 페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "d.external_requests",
+      "name": "데스크톱: 외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "d.failed_requests",
+      "name": "데스크톱: 실패한 리소스 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "m.single_button",
+      "name": "모바일 390: 버튼 1개 · 보임",
+      "ok": true,
+      "detail": "{'slot': True, 'btn': True, 'visible': True, 'height': 44, 'width': 136.671875, 'label': '홈 화면에 추가', 'aria': '홈 화면에 추가 — 바탕화면에 바로가기 만들기', 'slotText': '홈 화면에 추가', 'inRegion': True, 'regionTag': 'footer', 'count': 1, 'overflow': True}"
+    },
+    {
+      "id": "m.height",
+      "name": "모바일 390: 버튼 터치 높이 ≥ 44px",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "id": "m.overflow",
+      "name": "모바일 390: 가로 스크롤 없음",
+      "ok": true,
+      "detail": "{'doc': 390, 'win': 390}"
+    },
+    {
+      "id": "m.hit",
+      "name": "모바일 390: 버튼이 고정 탭바 등에 가리지 않음",
+      "ok": true,
+      "detail": "{'ok': True, 'hit': 'a2hs-label', 'top': 599, 'bottom': 643}"
+    },
+    {
+      "id": "m.console_errors",
+      "name": "모바일 390: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "m.page_errors",
+      "name": "모바일 390: 페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "m.external_requests",
+      "name": "모바일 390: 외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "i.button_visible",
+      "name": "iPhone: 버튼 보임",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "i.sheet_open",
+      "name": "iPhone: 버튼 탭 시 안내 시트 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "i.sheet_kind",
+      "name": "iPhone: 시트 종류 = ios",
+      "ok": true,
+      "detail": "ios"
+    },
+    {
+      "id": "i.sheet_msg",
+      "name": "iPhone: 2줄 안내 문구 정확 일치",
+      "ok": true,
+      "detail": "\"공유 버튼(□↑)을 누른 뒤\\n'홈 화면에 추가'를 선택해 주세요.\""
+    },
+    {
+      "id": "i.sheet_two_lines",
+      "name": "iPhone: 안내 문구가 실제 2줄로 표시 (white-space: pre-line)",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "i.sheet_title_close",
+      "name": "iPhone: 시트 제목 '홈 화면에 추가' · 닫기 버튼 '닫기'",
+      "ok": true,
+      "detail": "('홈 화면에 추가', '닫기')"
+    },
+    {
+      "id": "i.sheet_viewport",
+      "name": "iPhone: 시트가 뷰포트 안 · 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'exists': True, 'open': True, 'kind': 'ios', 'msg': \"공유 버튼(□↑)을 누른 뒤\\n'홈 화면에 추가'를 선택해 주세요.\", 'title': '홈 화면에 추가', 'close': '닫기', 'lines': 2, 'whiteSpace': 'pre-line', 'inViewport': True, 'overflow': True}"
+    },
+    {
+      "id": "i.close_btn",
+      "name": "iPhone: 닫기 버튼으로 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "i.focus_restored",
+      "name": "iPhone: 닫힌 뒤 포커스가 버튼으로 복귀",
+      "ok": true,
+      "detail": "a2hs-btn"
+    },
+    {
+      "id": "i.backdrop_close",
+      "name": "iPhone: 바깥(배경) 클릭으로 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "i.esc_close",
+      "name": "iPhone: ESC로 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "i.console_errors",
+      "name": "iPhone: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "i.page_errors",
+      "name": "iPhone: 페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "i.external_requests",
+      "name": "iPhone: 외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "s.display_mode_hidden",
+      "name": "standalone 매치 시: A2HS.isStandalone()=true · 버튼 자동 숨김",
+      "ok": true,
+      "detail": "(True, {'slot': True, 'btn': True, 'visible': False, 'height': 0, 'width': 0, 'label': '홈 화면에 추가', 'aria': '홈 화면에 추가 — 바탕화면에 바로가기 만들기', 'slotText': '홈 화면에 추가', 'inRegion': True, 'regionTag': 'footer', 'count': 1, 'overflow': True})"
+    },
+    {
+      "id": "s.navigator_standalone_hidden",
+      "name": "navigator.standalone=true 시: 버튼 자동 숨김",
+      "ok": true,
+      "detail": "(True, {'slot': True, 'btn': True, 'visible': False, 'height': 0, 'width': 0, 'label': '홈 화면에 추가', 'aria': '홈 화면에 추가 — 바탕화면에 바로가기 만들기', 'slotText': '홈 화면에 추가', 'inRegion': True, 'regionTag': 'footer', 'count': 1, 'overflow': True})"
+    },
+    {
+      "id": "bip.prompt_called",
+      "name": "beforeinstallprompt: 버튼 탭 시 prompt() 호출",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "bip.no_sheet",
+      "name": "beforeinstallprompt: prompt() 성공 시 안내 시트 안 열림",
+      "ok": true,
+      "detail": "{'exists': False}"
+    },
+    {
+      "id": "bip.hidden_after_accepted",
+      "name": "beforeinstallprompt: accepted 후 버튼 숨김(appinstalled 처리)",
+      "ok": true,
+      "detail": "{'slot': True, 'btn': True, 'visible': False, 'height': 0, 'width': 0, 'label': '홈 화면에 추가', 'aria': '홈 화면에 추가 — 바탕화면에 바로가기 만들기', 'slotText': '홈 화면에 추가', 'inRegion': True, 'regionTag': 'footer', 'count': 1, 'overflow': True}"
+    },
+    {
+      "id": "f.fallback_open",
+      "name": "일반 브라우저(이벤트 없음): 짧은 안내 시트 표시",
+      "ok": true,
+      "detail": "{'exists': True, 'open': True, 'kind': 'fallback', 'msg': \"브라우저 메뉴에서\\n'홈 화면에 추가'를 선택해 주세요.\", 'title': '홈 화면에 추가', 'close': '닫기', 'lines': 2, 'whiteSpace': 'pre-line', 'inViewport': True, 'overflow': True}"
+    },
+    {
+      "id": "f.fallback_msg",
+      "name": "일반 브라우저: 2줄 안내 문구 정확 일치",
+      "ok": true,
+      "detail": "('\"브라우저 메뉴에서\\\\n\\'홈 화면에 추가\\'를 선택해 주세요.\"', 2)"
+    },
+    {
+      "id": "f.fallback_close",
+      "name": "일반 브라우저: 닫기 버튼으로 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "f.console_errors",
+      "name": "일반 브라우저: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "metrics": {
+    "desktop": {
+      "slot": true,
+      "btn": true,
+      "visible": true,
+      "height": 44,
+      "width": 137.921875,
+      "label": "홈 화면에 추가",
+      "aria": "홈 화면에 추가 — 바탕화면에 바로가기 만들기",
+      "slotText": "홈 화면에 추가",
+      "inRegion": true,
+      "regionTag": "footer",
+      "count": 1,
+      "overflow": true
+    },
+    "mobile": {
+      "slot": true,
+      "btn": true,
+      "visible": true,
+      "height": 44,
+      "width": 136.671875,
+      "label": "홈 화면에 추가",
+      "aria": "홈 화면에 추가 — 바탕화면에 바로가기 만들기",
+      "slotText": "홈 화면에 추가",
+      "inRegion": true,
+      "regionTag": "footer",
+      "count": 1,
+      "overflow": true
+    },
+    "ios_sheet": {
+      "exists": true,
+      "open": true,
+      "kind": "ios",
+      "msg": "공유 버튼(□↑)을 누른 뒤\n'홈 화면에 추가'를 선택해 주세요.",
+      "title": "홈 화면에 추가",
+      "close": "닫기",
+      "lines": 2,
+      "whiteSpace": "pre-line",
+      "inViewport": true,
+      "overflow": true
+    }
+  }
+}

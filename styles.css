@@ -1324,6 +1324,25 @@ button { cursor: pointer; }
 .site-footer p { margin: 0 0 5px; }
 .footer-note { color: #94816F; font-size: 0.72rem; line-height: 1.55; }
 
+/* ---------------------- 홈 화면에 추가 (a2hs.js) ---------------------- */
+
+.site-footer .a2hs-slot { margin: 0 0 12px; }
+.site-footer [data-a2hs] {
+  --a2hs-bg: var(--surface);
+  --a2hs-ink: var(--peach-ink);
+  --a2hs-line: var(--peach-line);
+  --a2hs-line-strong: #E8A47C;
+  --a2hs-focus: var(--sky-dot);
+  --a2hs-shadow: 0 8px 18px -14px rgba(96, 68, 44, 0.5);
+}
+.a2hs-overlay {
+  --a2hs-sheet-bg: var(--milk);
+  --a2hs-sheet-ink: var(--ink);
+  --a2hs-cta-bg: var(--peach-ink);
+  --a2hs-cta-ink: #FFFBF4;
+  --a2hs-focus: var(--sky-dot);
+}
+
 /* ------------------------------ Modal open ------------------------------ */
 
 body.sheet-open { overflow: hidden; }

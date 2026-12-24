@@ -15,6 +15,7 @@
 | `app.js` | 냉동고 재고·선입선출·D-day, 꺼낸 개수/섭취량 분리, 3초 Undo, 알레르기 3일 테스트, 요약·CSV, 공유·백업 로직 |
 | `config.js` | `siteUrl`, 보관 기한 기준, 쿠팡 파트너스 준비물 체크리스트(`coupang`·`coupangItems` 3종: 용기·조리도구·라벨), 인쇄용 라벨·식단표 PDF 자리(`guide.enabled:false`) |
 | `manifest.webmanifest` · `icons/` | 모바일 홈화면 추가(PWA 느낌)용 manifest와 192·512·apple-touch·favicon 아이콘 |
+| `a2hs.js` | 「홈 화면에 추가」 버튼 공통 모듈(무의존성·외부 요청 0, `projects/shared/a2hs.js`와 동일) — 푸터에 작은 버튼 1개 |
 | `previews/` | OG 이미지(1200×630) · 검증용 스크린샷 |
 | `robots.txt` / `sitemap.xml` | 검색 크롤링 · 사이트맵(lastmod 2026-12-24) |
 | `tests/verify.py` | 로컬 Playwright 전수 검증 (`python3 tests/verify.py` → `tests/report.json`) |
@@ -33,11 +34,22 @@
 - **쿠팡 파트너스 '이유식 준비물 체크리스트'** — `coupangItems` 배열 3종(**🧊 용기** 이유식 큐브 트레이 · **🥄 조리도구** 미니 블렌더·매셔·찜기 · **🏷️ 라벨** 방수 네임라벨·냉동용 라벨 스티커). 2026-12-24 **1팀 발급 쿠팡 파트너스 단축 링크 3종 반영(`coupang.enabled: true`)** — 🧊 용기 **퍼기 이중 밀폐 슬림 멀티 실리콘 이유식 큐브 4구**(15,920원 · `productNo 8750130042` · `https://link.coupang.com/a/jJtb9Hmwp2`), 🥄 조리도구 **매직쉐프 이유식 미니 믹서기 초고속 블렌더 MBL-Q3000B**(56,510원 · `8943333291` · `https://link.coupang.com/a/jJtfak257I`), 🏷️ 라벨 **방수 냉장고 라벨지 100개 + 네임펜 3개 1세트**(8,300원 · `2022405617` · `https://link.coupang.com/a/jJthjBq4hE`). 각 항목에 "살펴보기 →" 링크(`lptag=AF9249149`, `target="_blank" rel="sponsored noopener"`)가 붙고, 카드 하단에 **11px 회색 쿠팡 파트너스 공식 대가성 문구** `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`가 표시됩니다. `coupang.enabled: false` 또는 각 항목 `url`이 비면 광고가 아니라 순수한 **"보관 준비 체크" 체크리스트 카드**로만 보입니다.
 - **인쇄용 이유식 라벨·식단표 PDF 자리** — `guide.enabled: false`, `showPlaceholder: true` 기본. 지금은 클릭되지 않는 "인쇄용 라벨·식단표 PDF 준비 중" 안내만 보입니다. 상품이 나오면 `url`·`enabled: true`로 연결합니다.
 
+## 홈 화면에 추가 버튼 (`a2hs.js`)
+
+푸터(© 위)에 **작은 `홈 화면에 추가` 버튼 1개**가 보입니다(버튼 아래 상시 설명글 없음). `projects/shared/a2hs.js`를 그대로 복사한 공통 모듈입니다.
+
+- 이미 홈 화면 앱(`display-mode: standalone` / `navigator.standalone === true`)이거나 설치 직후에는 **자동 숨김**.
+- Android·PC Chrome/Edge: `beforeinstallprompt`를 잡아 두고 버튼 탭 시 설치 프롬프트(`prompt()`).
+- iPhone·iPad: 버튼 탭 시에만 2줄 시트 — `공유 버튼(□↑)을 누른 뒤 / '홈 화면에 추가'를 선택해 주세요.` (닫기 버튼·바깥 클릭·ESC 닫기).
+- 그 외 브라우저: `브라우저 메뉴에서 / '홈 화면에 추가'를 선택해 주세요.` 안내 시트.
+
 ## 검증
 
 ```bash
 cd projects/baby-food-cube-tracker
 python3 tests/verify.py        # 로컬 ThreadingHTTPServer + Playwright, tests/report.json 생성
+python3 tests/verify_a2hs.py   # 「홈 화면에 추가」 버튼 검증, tests/report_a2hs.json 생성
 ```
 
 - 2026-12-24 로컬 검증 **124/124 통과**(쿠팡 링크 3종 활성·`rel="sponsored noopener"`·11px 대가성 문구 검증 포함): 기능 6종 전 흐름(꺼내기·Undo·소진 복구·삭제 복구·직접 재료·필터·새로고침 유지·3일 테스트·순서 변경·요약·CSV·복사·백업/복원/지우기/시드·슬롯 기본/목업 활성), SEO·JSON-LD FAQ 일치, 콘솔 에러 0·페이지 예외 0·외부 요청 0, 모바일 390px·데스크톱 1280px 가로 스크롤 0, 터치 타깃 크기.
+- 2026-12-24 「홈 화면에 추가」 버튼 로컬 검증 **46/46 통과** (버튼 1개·상시 설명글 없음·390px 가로 스크롤 0·iPhone 2줄 시트 열림/닫기 3종·standalone 숨김 2종·beforeinstallprompt prompt()·콘솔 에러 0·외부 요청 0).
