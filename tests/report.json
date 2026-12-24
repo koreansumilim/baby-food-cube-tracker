@@ -1,6 +1,6 @@
 {
-  "total": 121,
-  "passed": 121,
+  "total": 123,
+  "passed": 123,
   "failed": 0,
   "results": [
     {
@@ -13,19 +13,19 @@
       "id": "http_styles.css",
       "name": "로컬 HTTP 200 · styles.css",
       "ok": true,
-      "detail": "200 39790b"
+      "detail": "200 41280b"
     },
     {
       "id": "http_app.js",
       "name": "로컬 HTTP 200 · app.js",
       "ok": true,
-      "detail": "200 58281b"
+      "detail": "200 59547b"
     },
     {
       "id": "http_config.js",
       "name": "로컬 HTTP 200 · config.js",
       "ok": true,
-      "detail": "200 2984b"
+      "detail": "200 3966b"
     },
     {
       "id": "http_manifest.webmanifest",
@@ -79,7 +79,7 @@
       "id": "manifest_pwa",
       "name": "manifest: standalone · 이름 · 아이콘 192/512 · theme",
       "ok": true,
-      "detail": "{\"name\": \"한입큐브 — 이유식 냉동 재료·큐브 기록\", \"short_name\": \"한입큐브\", \"description\": \"이유식 냉동 큐브를 선입선출 D-day로 정리하고 꺼낸 개수·실제 섭취량·3일 알레르기 테스트를 기록하는 무료 육아 노트\", \"lang\": \"ko\", \"dir\": \"ltr\", \"start_url\": \"./\", \"scope\": \""
+      "detail": "{\"name\": \"한입보드 — 이유식 냉동 재료·큐브 기록\", \"short_name\": \"한입보드\", \"description\": \"이유식 냉동 큐브를 선입선출 D-day로 정리하고 꺼낸 개수·실제 섭취량·3일 알레르기 테스트를 기록하는 무료 육아 노트\", \"lang\": \"ko\", \"dir\": \"ltr\", \"start_url\": \"./\", \"scope\": \""
     },
     {
       "id": "sitemap_url",
@@ -95,9 +95,9 @@
     },
     {
       "id": "title",
-      "name": "title: 한입큐브 · 이유식 냉동 재료·큐브 기록",
+      "name": "title: 한입보드 · 이유식 냉동 재료·큐브 기록",
       "ok": true,
-      "detail": "한입큐브 — 이유식 냉동 재료·큐브 기록 시스템 | 무료 육아 노트"
+      "detail": "한입보드 — 이유식 냉동 재료·큐브 기록 시스템 | 무료 육아 노트"
     },
     {
       "id": "meta_desc",
@@ -527,9 +527,9 @@
     },
     {
       "id": "csv_filename",
-      "name": "CSV 파일명: 한입큐브_알레르기_테스트_오늘.csv",
+      "name": "CSV 파일명: 한입보드_알레르기_테스트_오늘.csv",
       "ok": true,
-      "detail": "한입큐브_알레르기_테스트_2026-12-24.csv"
+      "detail": "한입보드_알레르기_테스트_2026-12-24.csv"
     },
     {
       "id": "csv_header",
@@ -547,7 +547,7 @@
       "id": "share_today_preview",
       "name": "오늘 식단 미리보기: 아이 이름·오늘 기록(사과 절반·감자 거부·브로콜리) + 임박 큐브",
       "ok": true,
-      "detail": "🍼 12월 24일 (목) 식단 기록 (한입큐브)\n아이: 둥이\n• 08:05 사과 1개 — 다 먹음\n• 09:10 브로콜리 1개 — 다 먹음\n• 00:49 감자 1개 — 거부\n• 00:49 사과 1개 — 절반\n\n🚦 오늘 안에 먹이면 좋은 큐브: 감자(D-1)\n\n— 한입큐브"
+      "detail": "🍼 12월 24일 (목) 식단 기록 (한입보드)\n아이: 둥이\n• 08:05 사과 1개 — 다 먹음\n• 09:10 브로콜리 1개 — 다 먹음\n• 11:01 감자 1개 — 거부\n• 11:01 사과 1개 — 절반\n\n🚦 오늘 안에 먹이면 좋은 큐브: 감자(D-1)\n\n— 한입보드"
     },
     {
       "id": "share_copy_today",
@@ -559,7 +559,7 @@
       "id": "share_shopping_preview",
       "name": "장보기 미리보기: 부족 재료(사과 1개 남음·당근 3? 최소) · 테스트 재료(달걀노른자)",
       "ok": true,
-      "detail": "🛒 이번 주 장보기 리스트 (한입큐브)\n🍎 과일: 사과(1개 남음)\n🩺 테스트 재료: 달걀노른자\n\n— 한입큐브"
+      "detail": "🛒 이번 주 장보기 리스트 (한입보드)\n🍎 과일: 사과(1개 남음)\n🩺 테스트 재료: 달걀노른자\n\n— 한입보드"
     },
     {
       "id": "shopping_add",
@@ -581,9 +581,9 @@
     },
     {
       "id": "backup_filename",
-      "name": "JSON 백업 파일명: 한입큐브_백업_오늘.json",
+      "name": "JSON 백업 파일명: 한입보드_백업_오늘.json",
       "ok": true,
-      "detail": "한입큐브_백업_2026-12-24.json"
+      "detail": "한입보드_백업_2026-12-24.json"
     },
     {
       "id": "backup_content",
@@ -613,7 +613,7 @@
       "id": "restore_invalid",
       "name": "잘못된 파일 복원 시 안내 토스트 + 기존 데이터 유지",
       "ok": true,
-      "detail": "한입큐브 백업 파일이 아니에요. 파일을 확인해 주세요."
+      "detail": "한입보드 백업 파일이 아니에요. 파일을 확인해 주세요."
     },
     {
       "id": "reseed",
@@ -622,10 +622,22 @@
       "detail": "5"
     },
     {
-      "id": "tip_default",
-      "name": "기본 상태: 쿠팡 자리 꺼짐 → 링크·대가성 문구 없이 '보관 준비 체크' 팁 카드만 표시",
+      "id": "tip_checklist",
+      "name": "기본: '보관 준비 체크' 준비물 체크리스트 3종(용기·조리도구·라벨) 카드",
       "ok": true,
-      "detail": "보관 준비 체크\n냉동실 이름표, 이렇게 준비해 보세요\n\n큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요.\n\n1회분(15~30g) 큐브로 소분하고, 냉동한 날짜를 꼭"
+      "detail": "보관 준비 체크\n이유식 준비물 체크리스트\n\n큐브가 많아질수록 이름·날짜만 적어 둬도 꺼내는 순서가 쉬워져요. 준비물 세 가지만 미리 챙겨 두세요.\n\n1\n🧊 용기\n이유식 큐브 트레이 (실리콘 용기)\n\n1회분(15~30"
+    },
+    {
+      "id": "tip_disclosure_text",
+      "name": "공정위 대가성 문구 원문 설정",
+      "ok": true,
+      "detail": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다."
+    },
+    {
+      "id": "tip_links_off",
+      "name": "기본 상태: 링크 미발급 → 체크리스트에 링크·대가성 문구 없음",
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "guide_default",
@@ -635,7 +647,7 @@
     },
     {
       "id": "guide_config_slots",
-      "name": "config.js에 coupang·guide 슬롯 존재(기본 enabled:false)",
+      "name": "config.js에 coupangItems 3종·guide 슬롯 존재(guide enabled:false)",
       "ok": true,
       "detail": ""
     },
@@ -677,7 +689,7 @@
     },
     {
       "id": "tip_enabled",
-      "name": "쿠팡 enabled=true 목업: 팁 카드에 링크(target=_blank, rel=sponsored noopener) + 대가성 문구 11px",
+      "name": "쿠팡 enabled=true 목업: 체크리스트 3종 링크(target=_blank, rel=sponsored noopener) + 대가성 문구 11px",
       "ok": true,
       "detail": ""
     },
@@ -765,6 +777,6 @@
     },
     "request_count": 16
   },
-  "generated_at": "2026-12-24T00:49:44.330589+09:00",
+  "generated_at": "2026-12-24T11:02:08.810240+09:00",
   "today": "2026-12-24"
 }

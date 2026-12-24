@@ -1,8 +1,8 @@
-# 한입큐브 — 이유식 냉동 재료·큐브 기록 시스템 (`baby-food-cube-tracker`)
+# 한입보드 — 이유식 냉동 재료·큐브 기록 시스템 (`baby-food-cube-tracker`)
 
 `https://koreansumilim.github.io/baby-food-cube-tracker/`
 
-이유식 냉동 재료와 큐브를 **이름표처럼 한눈에** 정리하는 무료 웹툴입니다. 서버비 0원 정적 사이트, 로그인·설치 없이 바로 쓰고, 모든 기록은 브라우저 `localStorage`(`hanipcube.v1.state`)에만 저장됩니다(외부 전송 0건). 2026-12-24 배포.
+이유식 냉동 재료와 큐브를 **이름표처럼 한눈에** 정리하는 무료 웹툴입니다. 서버비 0원 정적 사이트, 로그인·설치 없이 바로 쓰고, 모든 기록은 브라우저 `localStorage`(`hanipcube.v1.state` — 키는 기존 기록 보존을 위해 그대로 유지)에만 저장됩니다(외부 전송 0건). 2026-12-24 **임시 이름 `한입보드`**로 변경 배포.
 
 > ⚠️ 보관 기한은 질병관리청 기본 위생 수칙(냉동 7일 이내 권장, 해동 후 재냉동 금지, 남은 이유식 폐기)을 참고해 구성했습니다. 의학적 진단이나 처방이 아닙니다.
 
@@ -13,7 +13,7 @@
 | `index.html` | 상단 안전·면책 문구, 하단 탭 4개(냉동고 / 기록 / 테스트 / 공유·백업), 재료 추가·상세·일차 기록·요약 sheet, FAQ 8문항(화면 문구와 완전 일치하는 JSON-LD `WebApplication`·`FAQPage`) |
 | `styles.css` | 밀크·피치·세이지·스카이블루 파스텔 육아 노트형 테마. 한 손 조작용 큰 버튼(−1 꺼내기 56px, 섭취 버튼 54px, 추가 58px, 하단 탭 58px), 모바일 390px~데스크톱 반응형, 인쇄 스타일 |
 | `app.js` | 냉동고 재고·선입선출·D-day, 꺼낸 개수/섭취량 분리, 3초 Undo, 알레르기 3일 테스트, 요약·CSV, 공유·백업 로직 |
-| `config.js` | `siteUrl`, 보관 기한 기준, 쿠팡 파트너스 자리(`coupang.enabled:false`), 인쇄용 라벨·식단표 PDF 자리(`guide.enabled:false`) |
+| `config.js` | `siteUrl`, 보관 기한 기준, 쿠팡 파트너스 준비물 체크리스트(`coupang`·`coupangItems` 3종: 용기·조리도구·라벨), 인쇄용 라벨·식단표 PDF 자리(`guide.enabled:false`) |
 | `manifest.webmanifest` · `icons/` | 모바일 홈화면 추가(PWA 느낌)용 manifest와 192·512·apple-touch·favicon 아이콘 |
 | `previews/` | OG 이미지(1200×630) · 검증용 스크린샷 |
 | `robots.txt` / `sitemap.xml` | 검색 크롤링 · 사이트맵(lastmod 2026-12-24) |
@@ -30,7 +30,7 @@
 
 ## 수익화·연결 슬롯 (`config.js`)
 
-- **쿠팡 파트너스 자리** — `coupang.enabled: false`, `url: ''` 기본. 꺼져 있으면 광고가 아니라 냉동실 정리 팁이 담긴 **"보관 준비 체크" 팁 카드**로만 보입니다. 단축 링크를 받으면 `url`에 넣고 `enabled: true`로 바꾸면 같은 카드 아래에 "보관 용품 살펴보기" 링크(`target="_blank" rel="sponsored noopener"`)와 11px 대가성 문구가 붙습니다.
+- **쿠팡 파트너스 '이유식 준비물 체크리스트'** — `coupangItems` 배열 3종(**🧊 용기** 이유식 큐브 트레이 · **🥄 조리도구** 미니 블렌더·매셔·찜기 · **🏷️ 라벨** 방수 네임라벨·냉동용 라벨 스티커). `coupang.enabled: true`이고 각 항목 `url`에 단축 링크(`https://link.coupang.com/a/...`)를 넣으면 그 항목에 "살펴보기 →" 링크(`target="_blank" rel="sponsored noopener"`)가 붙고, 카드 하단에 **11px 회색 공정위 대가성 문구** `이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.`가 표시됩니다. 링크가 없으면 광고가 아니라 순수한 **"보관 준비 체크" 체크리스트 카드**로만 보입니다. 각 항목 `productNo`에 쿠팡 상품번호를 기록합니다.
 - **인쇄용 이유식 라벨·식단표 PDF 자리** — `guide.enabled: false`, `showPlaceholder: true` 기본. 지금은 클릭되지 않는 "인쇄용 라벨·식단표 PDF 준비 중" 안내만 보입니다. 상품이 나오면 `url`·`enabled: true`로 연결합니다.
 
 ## 검증
@@ -40,4 +40,4 @@ cd projects/baby-food-cube-tracker
 python3 tests/verify.py        # 로컬 ThreadingHTTPServer + Playwright, tests/report.json 생성
 ```
 
-- 2026-12-24 로컬 검증 **121/121 통과**: 기능 6종 전 흐름(꺼내기·Undo·소진 복구·삭제 복구·직접 재료·필터·새로고침 유지·3일 테스트·순서 변경·요약·CSV·복사·백업/복원/지우기/시드·슬롯 기본/목업 활성), SEO·JSON-LD FAQ 일치, 콘솔 에러 0·페이지 예외 0·외부 요청 0, 모바일 390px·데스크톱 1280px 가로 스크롤 0, 터치 타깃 크기.
+- 2026-12-24 로컬 검증 **123/123 통과**: 기능 6종 전 흐름(꺼내기·Undo·소진 복구·삭제 복구·직접 재료·필터·새로고침 유지·3일 테스트·순서 변경·요약·CSV·복사·백업/복원/지우기/시드·슬롯 기본/목업 활성), SEO·JSON-LD FAQ 일치, 콘솔 에러 0·페이지 예외 0·외부 요청 0, 모바일 390px·데스크톱 1280px 가로 스크롤 0, 터치 타깃 크기.

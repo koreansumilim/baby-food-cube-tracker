@@ -1,5 +1,5 @@
 /* ==========================================================================
-   한입큐브 — 이유식 냉동 재료·큐브 기록 시스템
+   한입보드 — 이유식 냉동 재료·큐브 기록 시스템
    따뜻한 밀크 · 피치 · 세이지 · 스카이블루 파스텔 육아 노트형
    모바일 한 손 조작(큰 버튼) 우선 · 390px ~ 데스크톱
    ========================================================================== */
@@ -620,6 +620,84 @@ button { cursor: pointer; }
   line-height: 1.45;
   color: #9A8B7C;
   font-weight: 500;
+}
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-item {
+  padding: 11px 12px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--line);
+}
+.check-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.check-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  background: var(--sage);
+  border: 1px solid var(--sage-line);
+  color: var(--sage-ink);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.check-cat {
+  flex: none;
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  border: 1px solid var(--sage-line);
+  color: var(--sage-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.check-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.check-note {
+  margin: 5px 0 0 26px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.check-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0 26px;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--peach-line);
+  color: var(--peach-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.tip-foot {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ------------------------------ Log tab ------------------------------ */

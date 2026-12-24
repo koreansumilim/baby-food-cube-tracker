@@ -1,5 +1,5 @@
 /* ==========================================================================
-   한입큐브 — 이유식 냉동 재료·큐브 기록 시스템
+   한입보드 — 이유식 냉동 재료·큐브 기록 시스템
    - 서버 없음 · localStorage 전용 · 외부 전송 0건
    - 꺼낸 개수(재고 차감)와 실제 섭취량(다 먹음/절반/조금/거부) 분리
    - D-2 빨강 / D-4 주황 / 여유 초록 신호등 + 선입선출(FIFO) 정렬
@@ -518,7 +518,7 @@
 
   function buildTodayMenuText(today) {
     today = today || kstTodayISO();
-    var lines = ['🍼 ' + fmtKoDate(today) + ' 식단 기록 (한입큐브)'];
+    var lines = ['🍼 ' + fmtKoDate(today) + ' 식단 기록 (한입보드)'];
     var baby = state.settings.babyName.trim();
     if (baby) lines.push('아이: ' + baby);
     var todayLogs = state.logs.filter(function (l) { return l.date === today; })
@@ -540,13 +540,13 @@
       lines.push('🚦 오늘 안에 먹이면 좋은 큐브: ' + urgent.map(function (x) { return x.it.name + '(' + x.info.badge + ')'; }).join(', '));
     }
     lines.push('');
-    lines.push('— 한입큐브');
+    lines.push('— 한입보드');
     return lines.join('\n');
   }
 
   function buildShoppingText(today) {
     today = today || kstTodayISO();
-    var lines = ['🛒 이번 주 장보기 리스트 (한입큐브)'];
+    var lines = ['🛒 이번 주 장보기 리스트 (한입보드)'];
     var need = {};
     state.items.filter(function (it) { return !it.deletedAt; }).forEach(function (it) {
       if (it.remaining <= 1) {
@@ -566,7 +566,7 @@
     if (state.shopping.length) lines.push('📝 직접 추가: ' + state.shopping.map(function (s) { return s.text; }).join(', '));
     if (lines.length === 1) lines.push('• 부족한 재료가 없어요. 장보기 메모를 추가해 보세요.');
     lines.push('');
-    lines.push('— 한입큐브');
+    lines.push('— 한입보드');
     return lines.join('\n');
   }
 
@@ -628,12 +628,12 @@
   }
   function downloadAllergyCSV() {
     if (!state.tests.length) { toast('내려받을 알레르기 테스트 기록이 없어요.'); return; }
-    downloadBlob('한입큐브_알레르기_테스트_' + kstTodayISO() + '.csv', buildAllergyCSV(), 'text/csv;charset=utf-8');
+    downloadBlob('한입보드_알레르기_테스트_' + kstTodayISO() + '.csv', buildAllergyCSV(), 'text/csv;charset=utf-8');
     toast('알레르기 테스트 CSV를 내려받았어요');
   }
   function doBackup() {
     var payload = { app: 'hanipcube', version: 1, exportedAt: new Date().toISOString(), state: state };
-    downloadBlob('한입큐브_백업_' + kstTodayISO() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+    downloadBlob('한입보드_백업_' + kstTodayISO() + '.json', JSON.stringify(payload, null, 2), 'application/json');
     toast('JSON 백업 파일을 내려받았어요');
   }
   function handleRestoreFile(file) {
@@ -648,7 +648,7 @@
         saveState(); renderAll();
         toast('백업 파일을 복원했어요');
       } catch (e) {
-        toast('한입큐브 백업 파일이 아니에요. 파일을 확인해 주세요.');
+        toast('한입보드 백업 파일이 아니에요. 파일을 확인해 주세요.');
       }
     };
     reader.onerror = function () { toast('파일을 읽지 못했어요.'); };
@@ -894,7 +894,7 @@
   function buildSummaryHTML(today) {
     var baby = state.settings.babyName.trim();
     var html = '<div class="summary-head"><h3>' + (baby ? esc(baby) + '의 ' : '') + '이유식 알레르기 테스트 요약</h3>' +
-      '<p>정리일 ' + fmtKoDate(today) + ' · 보호자 기록 정리용 · 한입큐브</p></div>';
+      '<p>정리일 ' + fmtKoDate(today) + ' · 보호자 기록 정리용 · 한입보드</p></div>';
     if (!state.tests.length) {
       html += '<p class="summary-empty">아직 기록한 알레르기 테스트가 없어요.</p>';
     } else {
@@ -949,17 +949,42 @@
 
   function renderTip() {
     var c = CFG.coupang || {};
-    var tips = Array.isArray(c.tips) ? c.tips : [];
-    var enabled = c.enabled === true && typeof c.url === 'string' && c.url.length > 0;
+    var items = Array.isArray(CFG.coupangItems) ? CFG.coupangItems : [];
+    var enabled = c.enabled === true;
+    var hasLink = false;
+    var body = '';
+    if (items.length) {
+      body = '<ul class="check-list">' + items.map(function (it, idx) {
+        var url = typeof it.url === 'string' ? it.url.trim() : '';
+        var linked = enabled && url.length > 0;
+        if (linked) hasLink = true;
+        return '<li class="check-item" data-check="' + esc(it.id || '') + '">' +
+          '<div class="check-top">' +
+            '<span class="check-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+            '<span class="check-cat">' + esc((it.emoji ? it.emoji + ' ' : '') + (it.slot || '')) + '</span>' +
+            '<span class="check-name">' + esc(it.title || '') + '</span>' +
+          '</div>' +
+          (it.note ? '<p class="check-note">' + esc(it.note) + '</p>' : '') +
+          (linked
+            ? '<a class="check-cta" href="' + esc(url) + '" target="_blank" rel="sponsored noopener">' + esc(it.ctaLabel || c.ctaLabel || '살펴보기') + ' →</a>'
+            : '') +
+        '</li>';
+      }).join('') + '</ul>';
+    } else {
+      var tips = Array.isArray(c.tips) ? c.tips : [];
+      body = '<ul class="tip-list">' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (enabled && typeof c.url === 'string' && c.url.length > 0) {
+        hasLink = true;
+        body += '<a class="tip-cta" href="' + esc(c.url) + '" target="_blank" rel="sponsored noopener">' + esc(c.ctaLabel || '살펴보기') + ' →</a>';
+      }
+    }
     var el = $('#tipCard');
     el.innerHTML = '<div class="tip-head"><span class="tip-badge">' + esc(c.badge || '보관 준비 체크') + '</span></div>' +
       '<h2 id="tipTitle">' + esc(c.title || '보관 준비 체크') + '</h2>' +
       (c.lead ? '<p class="tip-lead">' + esc(c.lead) + '</p>' : '') +
-      '<ul class="tip-list">' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      (enabled
-        ? '<a class="tip-cta" href="' + esc(c.url) + '" target="_blank" rel="sponsored noopener">' + esc(c.ctaLabel || '살펴보기') + ' →</a>' +
-          '<p class="ad-disclosure">' + esc(c.disclosure || '') + '</p>'
-        : '');
+      body +
+      (c.footerTip ? '<p class="tip-foot">' + esc(c.footerTip) + '</p>' : '') +
+      (hasLink ? '<p class="ad-disclosure">' + esc(c.disclosure || '') + '</p>' : '');
   }
 
   function renderGuide() {

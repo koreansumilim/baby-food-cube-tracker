@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-한입큐브 — 이유식 냉동 재료·큐브 기록 시스템 로컬 Playwright 전수 검증
+한입보드 — 이유식 냉동 재료·큐브 기록 시스템 로컬 Playwright 전수 검증
 실행 (프로젝트 루트 기준):
     python3 tests/verify.py
 """
@@ -136,7 +136,7 @@ def run():
             # manifest / sitemap / robots content
             manifest = json.loads(urllib.request.urlopen(base + "/manifest.webmanifest", timeout=10).read().decode())
             check("manifest_pwa", "manifest: standalone · 이름 · 아이콘 192/512 · theme",
-                  manifest.get("display") == "standalone" and manifest.get("name", "").startswith("한입큐브")
+                  manifest.get("display") == "standalone" and manifest.get("name", "").startswith("한입보드")
                   and any(i.get("sizes") == "192x192" for i in manifest.get("icons", []))
                   and any(i.get("sizes") == "512x512" for i in manifest.get("icons", []))
                   and manifest.get("start_url") == "./" and manifest.get("lang") == "ko",
@@ -161,7 +161,7 @@ def run():
             title = pg.title()
             desc = pg.locator('meta[name="description"]').get_attribute("content") or ""
             kw = pg.locator('meta[name="keywords"]').get_attribute("content") or ""
-            check("title", "title: 한입큐브 · 이유식 냉동 재료·큐브 기록", "한입큐브" in title and "이유식" in title and "큐브" in title, title)
+            check("title", "title: 한입보드 · 이유식 냉동 재료·큐브 기록", "한입보드" in title and "이유식" in title and "큐브" in title, title)
             check("meta_desc", "description: 이유식 큐브·알레르기·CSV·localStorage", all(k in desc for k in ["이유식 큐브", "D-day", "알레르기", "CSV", "localStorage"]))
             check("meta_keywords", "keywords: 이유식 큐브·알레르기·소아과", all(k in kw for k in ["이유식 큐브", "3일 알레르기 테스트", "소아과 제출용 CSV"]))
             check("meta_canonical", "canonical = 배포 URL", pg.locator('link[rel="canonical"]').get_attribute("href") == DEPLOY_URL)
@@ -538,7 +538,7 @@ def run():
             dl.save_as(csv_path)
             csv_text = open(csv_path, encoding="utf-8-sig").read()
             os.remove(csv_path)
-            check("csv_filename", "CSV 파일명: 한입큐브_알레르기_테스트_오늘.csv", dl.suggested_filename == f"한입큐브_알레르기_테스트_{TODAY}.csv", dl.suggested_filename)
+            check("csv_filename", "CSV 파일명: 한입보드_알레르기_테스트_오늘.csv", dl.suggested_filename == f"한입보드_알레르기_테스트_{TODAY}.csv", dl.suggested_filename)
             lines = [l for l in csv_text.splitlines() if l.strip()]
             check("csv_header", "CSV 헤더: 순서·재료·시작일·최종 상태 + 일차별 5열×3", lines and lines[0].startswith('"순서","재료","시작일","최종 상태"')
                   and lines[0].count("일차 날짜") == 3 and lines[0].count("일차 메모") == 3, lines[0][:160] if lines else "")
@@ -591,7 +591,7 @@ def run():
             bak_path = os.path.join(HERE, "_tmp_backup.json")
             dl.save_as(bak_path)
             backup = json.load(open(bak_path, encoding="utf-8"))
-            check("backup_filename", "JSON 백업 파일명: 한입큐브_백업_오늘.json", dl.suggested_filename == f"한입큐브_백업_{TODAY}.json", dl.suggested_filename)
+            check("backup_filename", "JSON 백업 파일명: 한입보드_백업_오늘.json", dl.suggested_filename == f"한입보드_백업_{TODAY}.json", dl.suggested_filename)
             check("backup_content", "JSON 백업 내용: app=hanipcube · 항목/기록/테스트/설정 포함",
                   backup.get("app") == "hanipcube" and len(backup["state"]["items"]) == 7
                   and len(backup["state"]["logs"]) >= 4 and len(backup["state"]["tests"]) == 3
@@ -631,21 +631,40 @@ def run():
             st = get_state(pg)
             check("reseed", "예시 데이터로 되돌리기: 5종 시드 복원", len(st["items"]) == 5 and len(st["tests"]) == 2, len(st["items"]))
 
-            # =============== slots default (disabled) ===============
+            # =============== coupang checklist / guide slot ===============
             pg.click('.tab-btn[data-tab="freezer"]')
             pg.wait_for_timeout(100)
             tip_text = pg.locator("#tipCard").inner_text()
-            check("tip_default", "기본 상태: 쿠팡 자리 꺼짐 → 링크·대가성 문구 없이 '보관 준비 체크' 팁 카드만 표시",
-                  pg.locator("#tipCard").is_visible() and "보관 준비 체크" in tip_text and "냉동실 이름표" in tip_text
-                  and pg.locator("#tipCard a").count() == 0 and pg.locator("#tipCard .ad-disclosure").count() == 0
-                  and pg.locator("#tipCard .tip-list li").count() == 4, tip_text[:100])
+            ccfg = pg.evaluate("window.BABY_FOOD_CONFIG.coupangItems || []")
+            c_enabled = pg.evaluate("window.BABY_FOOD_CONFIG.coupang.enabled === true")
+            disclosure_txt = pg.evaluate("window.BABY_FOOD_CONFIG.coupang.disclosure || ''")
+            check("tip_checklist", "기본: '보관 준비 체크' 준비물 체크리스트 3종(용기·조리도구·라벨) 카드",
+                  pg.locator("#tipCard").is_visible() and "보관 준비 체크" in tip_text
+                  and "이유식 준비물 체크리스트" in tip_text
+                  and pg.locator("#tipCard .check-item").count() == 3
+                  and [i.get("slot") for i in ccfg] == ["용기", "조리도구", "라벨"]
+                  and pg.locator("#tipCard .check-cat").all_inner_texts() == ["🧊 용기", "🥄 조리도구", "🏷️ 라벨"], tip_text[:120])
+            check("tip_disclosure_text", "공정위 대가성 문구 원문 설정",
+                  disclosure_txt == "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.", disclosure_txt)
+            if c_enabled and all(i.get("url") for i in ccfg):
+                links = pg.locator("#tipCard a.check-cta")
+                hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
+                disc = pg.locator("#tipCard .ad-disclosure")
+                check("tip_links_active", "준비물 체크리스트 3종 링크 활성(target=_blank, rel=sponsored noopener) + 하단 11px 대가성 문구",
+                      links.count() == 3 and hrefs == [i["url"] for i in ccfg]
+                      and all(links.nth(i).get_attribute("target") == "_blank" and links.nth(i).get_attribute("rel") == "sponsored noopener" for i in range(3))
+                      and disc.count() == 1 and disc.inner_text() == disclosure_txt
+                      and disc.evaluate("el => getComputedStyle(el).fontSize") == "11px", hrefs)
+            else:
+                check("tip_links_off", "기본 상태: 링크 미발급 → 체크리스트에 링크·대가성 문구 없음",
+                      pg.locator("#tipCard a").count() == 0 and pg.locator("#tipCard .ad-disclosure").count() == 0)
             pg.click('.tab-btn[data-tab="share"]')
             pg.wait_for_timeout(100)
             guide_text = pg.locator("#guideSlot").inner_text()
             check("guide_default", "기본 상태: 인쇄 라벨·식단표 PDF 자리 '준비 중' 비클릭 안내만 표시",
                   pg.locator("#guideSlot").is_visible() and "준비 중" in guide_text and pg.locator("#guideSlot a").count() == 0)
-            check("guide_config_slots", "config.js에 coupang·guide 슬롯 존재(기본 enabled:false)",
-                  pg.evaluate("window.BABY_FOOD_CONFIG.coupang.enabled === false && window.BABY_FOOD_CONFIG.guide.enabled === false && window.BABY_FOOD_CONFIG.coupang.url === '' && window.BABY_FOOD_CONFIG.guide.url === ''"))
+            check("guide_config_slots", "config.js에 coupangItems 3종·guide 슬롯 존재(guide enabled:false)",
+                  pg.evaluate("window.BABY_FOOD_CONFIG.coupangItems.length === 3 && window.BABY_FOOD_CONFIG.guide.enabled === false && window.BABY_FOOD_CONFIG.guide.url === ''"))
 
             # =============== mobile layout & touch ===============
             pg.click('.tab-btn[data-tab="freezer"]')
@@ -702,18 +721,19 @@ def run():
             tracker.attach(pg2, "mock-enabled")
             mock_cfg = """
             window.BABY_FOOD_CONFIG.coupang.enabled = true;
-            window.BABY_FOOD_CONFIG.coupang.url = 'https://link.coupang.com/a/MOCKHANIP';
+            window.BABY_FOOD_CONFIG.coupangItems.forEach(function (it, i) { it.url = 'https://link.coupang.com/a/MOCK' + i; });
             window.BABY_FOOD_CONFIG.guide.enabled = true;
             window.BABY_FOOD_CONFIG.guide.url = 'https://example.com/hanipcube-labels.pdf';
             """
             pg2.route("**/config.js", lambda route: route.fulfill(status=200, content_type="application/javascript",
                       body="/* mock */\n" + open(os.path.join(ROOT, "config.js"), encoding="utf-8").read() + "\n" + mock_cfg))
             pg2.goto(base + "/", wait_until="networkidle")
-            tip_link = pg2.locator("#tipCard a.tip-cta")
+            tip_link = pg2.locator("#tipCard a.check-cta")
             disclosure = pg2.locator("#tipCard .ad-disclosure")
-            check("tip_enabled", "쿠팡 enabled=true 목업: 팁 카드에 링크(target=_blank, rel=sponsored noopener) + 대가성 문구 11px",
-                  tip_link.count() == 1 and tip_link.get_attribute("href") == "https://link.coupang.com/a/MOCKHANIP"
-                  and tip_link.get_attribute("target") == "_blank" and tip_link.get_attribute("rel") == "sponsored noopener"
+            check("tip_enabled", "쿠팡 enabled=true 목업: 체크리스트 3종 링크(target=_blank, rel=sponsored noopener) + 대가성 문구 11px",
+                  tip_link.count() == 3
+                  and [tip_link.nth(i).get_attribute("href") for i in range(3)] == ["https://link.coupang.com/a/MOCK0", "https://link.coupang.com/a/MOCK1", "https://link.coupang.com/a/MOCK2"]
+                  and all(tip_link.nth(i).get_attribute("target") == "_blank" and tip_link.nth(i).get_attribute("rel") == "sponsored noopener" for i in range(3))
                   and disclosure.count() == 1 and "쿠팡 파트너스" in disclosure.inner_text()
                   and disclosure.evaluate("el => getComputedStyle(el).fontSize") == "11px")
             pg2.click('.tab-btn[data-tab="share"]')
