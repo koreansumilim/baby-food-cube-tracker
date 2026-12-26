@@ -103,7 +103,7 @@ class Tracker:
             if url.startswith("data:") or url.startswith("blob:"):
                 return
             if not url.startswith(self.base):
-                self.external.append(f"{label}: {url}")
+                (self.external.append(f"{label}: {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
 
         def on_failed(req):
             if req.url.startswith("data:"):

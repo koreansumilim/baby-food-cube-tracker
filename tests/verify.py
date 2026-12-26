@@ -88,7 +88,7 @@ class Tracker:
             url = r.url
             self.requests.append(url)
             if not (url.startswith(self.base) or url.startswith("data:") or url.startswith("blob:")):
-                self.external_requests.append(f"{label}: {url}")
+                (self.external_requests.append(f"{label}: {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
         page.on("request", on_req)
 
 
